@@ -1,0 +1,34 @@
+# Dependabot maakt automatisch een pull request als een package een (beveiligings)update heeft.
+# Lees elke Dependabot-PR zoals elke andere: wat verandert er, en is de workflow groen?
+#
+# cooldown: een nieuwe versie pas na een paar dagen voorstellen. Wordt een package gekaapt
+# en een besmette versie uitgebracht, dan is die meestal binnen een paar dagen ontdekt en
+# weggehaald. Beveiligingsupdates komen wel meteen.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7

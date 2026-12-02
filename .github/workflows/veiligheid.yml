@@ -1,0 +1,132 @@
+# Draait bij elke pull request en bij elke wijziging op main. Gratis voor je eigen account.
+#
+# Zo klopt "faalt de workflow, dan gaat het niet live":
+#  - De job "uitrollen" is de ENIGE weg naar Azure (zie skill azure-playground) en draait
+#    pas als guardrails, geheimen en tests groen zijn ("needs").
+#  - Azure vertrouwt alleen workflow-runs vanaf main (OIDC, federated credential met
+#    subject ref:refs/heads/main). Een andere branch of een fork krijgt geen toegang.
+#  - De pre-push-hook op je laptop houdt een directe push naar main tegen; main verandert
+#    dus alleen via een pull request die je zelf merget.
+# Zet hem niet uit om groen te worden. Dit bestand hoort bij de guardrails.
+name: veiligheid
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails:
+    name: Guardrails aanwezig en getest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Guardrail-bestanden aanwezig
+        run: |
+          ontbreekt=0
+          for f in CLAUDE.md .githooks/pre-commit .githooks/pre-push .guardrails/guard.mjs .guardrails/gereedschap.mjs \
+                   .guardrails/installeer.mjs .claude/settings.json .claude/skills/eerste-keer/SKILL.md; do
+            [ -f "$f" ] || { echo "::error file=$f::ontbreekt: dit bestand hoort bij de guardrails"; ontbreekt=1; }
+          done
+          exit $ontbreekt
+      - name: Tests van de guard hook en de gereedschapscheck
+        run: node --test .guardrails/guard.test.mjs .guardrails/gereedschap.test.mjs .guardrails/installeer.test.mjs
+
+  geheimen:
+    name: Geheimen-scan (gitleaks)
+    runs-on: ubuntu-latest
+    # Het gratis gitleaks-programma zelf, niet de gitleaks-action: die vraagt een betaalde
+    # licentie zodra de repo in een organisatie staat. Zelfde versie als op je laptop.
+    env:
+      GITLEAKS_VERSIE: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0          # hele geschiedenis: een geheim in een oude commit is ook gelekt
+      - name: gitleaks ophalen (vaste versie, checksum gecontroleerd)
+        run: |
+          f="gitleaks_${GITLEAKS_VERSIE}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$f" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSIE}/$f"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" gitleaks
+      - name: Hele geschiedenis scannen
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --verbose --exit-code 1 .'
+
+  tests:
+    name: Tests en kwetsbaarheden
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Node (als er een package.json is)
+      - if: hashFiles('package.json') != ''
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - if: hashFiles('package.json') != ''
+        run: npm ci --ignore-scripts        # exact wat in package-lock.json staat, zonder install-scripts
+      - if: hashFiles('package.json') != ''
+        run: npm audit --omit=dev --audit-level=high
+      - if: hashFiles('package.json') != ''
+        run: npm test
+      # Python (als er een requirements.txt is)
+      - if: hashFiles('requirements.txt') != ''
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - if: hashFiles('requirements.txt') != ''
+        run: pip install -r requirements.txt pip-audit pytest
+      - if: hashFiles('requirements.txt') != ''
+        run: pip-audit -r requirements.txt
+      - if: hashFiles('requirements.txt') != ''
+        run: pytest
+      - if: hashFiles('package.json') == '' && hashFiles('requirements.txt') == ''
+        run: echo "Nog geen package.json of requirements.txt; niets te testen."
+
+  uitrollen:
+    name: Uitrollen naar Azure
+    needs: [guardrails, geheimen, tests]
+    # Alleen vanaf main, en pas als je in hoofdstuk 13 de variabele UITROLLEN=aan zet
+    # (GitHub → Settings → Secrets and variables → Actions → Variables).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.UITROLLEN == 'aan'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write           # OIDC: een kortlevend token van GitHub, geen wachtwoord
+      contents: read
+    concurrency:
+      group: uitrollen
+      cancel-in-progress: false
+    env:
+      RG: rg-playground-sam
+      ACR: ${{ vars.ACR_NAAM }}
+      APP: ${{ vars.CONTAINERAPP_NAAM }}
+      TAG: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Inloggen bij Azure zonder wachtwoord (OIDC)
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Image bouwen in Azure
+        run: az acr build --registry "$ACR" --image "dashboard:$TAG" .
+      - name: Nieuwe versie in de Container App
+        run: |
+          az config set extension.use_dynamic_install=yes_without_prompt
+          az containerapp update -g "$RG" -n "$APP" --image "$ACR.azurecr.io/dashboard:$TAG"
+      - name: Controle - zonder login geen toegang
+        run: |
+          url="https://$(az containerapp show -g "$RG" -n "$APP" --query properties.configuration.ingress.fqdn -o tsv)"
+          for pad in / /api/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url$pad")
+            echo "$pad -> $code"
+            case "$code" in 302|401|403) ;; *) echo "::error::$pad is bereikbaar zonder login ($code)"; exit 1 ;; esac
+          done

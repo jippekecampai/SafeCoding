@@ -1,0 +1,38 @@
+{
+  "displayName": "Playground: elk subnet moet een NSG hebben",
+  "description": "Weigert een virtueel netwerk of subnet zonder Network Security Group. Zo staat er altijd een firewall-laag voor de Container Apps-omgeving en andere resources. Azure-subnetten die geen NSG mogen hebben (GatewaySubnet, AzureFirewallSubnet, AzureBastionSubnet) zijn uitgezonderd.",
+  "mode": "All",
+  "metadata": { "category": "Network", "version": "1.0.0" },
+  "parameters": {},
+  "policyRule": {
+    "if": {
+      "anyOf": [
+        {
+          "allOf": [
+            { "field": "type", "equals": "Microsoft.Network/virtualNetworks/subnets" },
+            { "field": "name", "notIn": [ "GatewaySubnet", "AzureFirewallSubnet", "AzureFirewallManagementSubnet", "AzureBastionSubnet", "RouteServerSubnet" ] },
+            { "field": "Microsoft.Network/virtualNetworks/subnets/networkSecurityGroup.id", "exists": "false" }
+          ]
+        },
+        {
+          "allOf": [
+            { "field": "type", "equals": "Microsoft.Network/virtualNetworks" },
+            {
+              "count": {
+                "field": "Microsoft.Network/virtualNetworks/subnets[*]",
+                "where": {
+                  "allOf": [
+                    { "field": "Microsoft.Network/virtualNetworks/subnets[*].name", "notIn": [ "GatewaySubnet", "AzureFirewallSubnet", "AzureFirewallManagementSubnet", "AzureBastionSubnet", "RouteServerSubnet" ] },
+                    { "field": "Microsoft.Network/virtualNetworks/subnets[*].networkSecurityGroup.id", "exists": "false" }
+                  ]
+                }
+              },
+              "greater": 0
+            }
+          ]
+        }
+      ]
+    },
+    "then": { "effect": "deny" }
+  }
+}

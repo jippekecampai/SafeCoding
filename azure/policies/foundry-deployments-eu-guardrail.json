@@ -1,0 +1,39 @@
+{
+  "displayName": "Playground: Foundry-modellen alleen in de EU, met guardrail en beperkte capaciteit",
+  "description": "Weigert een modeldeployment in Azure AI Foundry als die niet in de EU-datazone of regio blijft (geen GlobalStandard), geen goedgekeurde content-filter (guardrail) gebruikt, of meer capaciteit vraagt dan het maximum. Provisioned (PTU) is duur en daarom niet toegestaan.",
+  "mode": "All",
+  "metadata": { "category": "Cognitive Services", "version": "1.0.0" },
+  "parameters": {
+    "toegestaneSkus": {
+      "type": "Array",
+      "metadata": { "displayName": "Toegestane deployment-typen", "description": "Standard = in de regio zelf. DataZoneStandard = binnen de EU-datazone." },
+      "defaultValue": [ "Standard", "DataZoneStandard" ]
+    },
+    "toegestaneGuardrails": {
+      "type": "Array",
+      "metadata": { "displayName": "Toegestane content-filters (RAI policies)" },
+      "defaultValue": [ "guardrail-strikt" ]
+    },
+    "maxCapaciteit": {
+      "type": "Integer",
+      "metadata": { "displayName": "Maximale capaciteit (x1000 tokens per minuut)" },
+      "defaultValue": 50
+    }
+  },
+  "policyRule": {
+    "if": {
+      "allOf": [
+        { "field": "type", "equals": "Microsoft.CognitiveServices/accounts/deployments" },
+        {
+          "anyOf": [
+            { "field": "Microsoft.CognitiveServices/accounts/deployments/sku.name", "notIn": "[parameters('toegestaneSkus')]" },
+            { "field": "Microsoft.CognitiveServices/accounts/deployments/raiPolicyName", "exists": "false" },
+            { "field": "Microsoft.CognitiveServices/accounts/deployments/raiPolicyName", "notIn": "[parameters('toegestaneGuardrails')]" },
+            { "field": "Microsoft.CognitiveServices/accounts/deployments/sku.capacity", "greater": "[parameters('maxCapaciteit')]" }
+          ]
+        }
+      ]
+    },
+    "then": { "effect": "deny" }
+  }
+}

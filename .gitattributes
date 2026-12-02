@@ -1,0 +1,6 @@
+# Shellscripts en git-hooks altijd met Unix-regeleinden (LF). Met Windows-regeleinden
+# (CRLF) start een hook niet, en dan werkt de geheimen-scan stilletjes niet.
+.githooks/*   text eol=lf
+*.sh          text eol=lf
+*.mjs         text eol=lf
+*.rules       text eol=lf

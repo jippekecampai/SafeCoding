@@ -1,0 +1,35 @@
+#!/bin/sh
+# SafeCoding pre-commit: draait vóór elke commit, op je eigen laptop.
+# Een geheim dat hier wordt tegengehouden, komt nooit in Git en dus nooit op GitHub.
+#
+# Aanzetten (doet scripts/nieuw-project al):  git config core.hooksPath .githooks
+# Deze hook hoort bij de guardrails. Overslaan met --no-verify doe je niet; de AI mag het niet.
+
+fout() { printf '\n\033[31mCOMMIT GEBLOKKEERD\033[0m %s\n' "$1" >&2; }
+
+# 1. Bestanden die nooit in Git horen, ook niet met "git add -f".
+verboden=$(git diff --cached --name-only --diff-filter=ACMR | grep -iE \
+  '(^|/)\.env($|\.)|\.(pem|key|pfx|p12|publishsettings|tfstate)$|(^|/)id_(rsa|ed25519|ecdsa)|(^|/)local\.settings\.json$|\.(xlsx|xls)$|(^|/)exports/|(^|/)data/echt/' \
+  | grep -viE '(^|/)\.env\.example$')
+if [ -n "$verboden" ]; then
+  fout "Deze bestanden horen niet in Git (geheimen of echte data):"
+  printf '  %s\n' $verboden >&2
+  printf '\nHaal ze uit je commit:  git restore --staged <bestand>\n' >&2
+  exit 1
+fi
+
+# 2. Geheimen in de inhoud (gitleaks). Geen gitleaks = geen commit: liever dicht dan lek.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  fout "gitleaks is niet geïnstalleerd, dus de geheimen-scan kan niet draaien."
+  printf 'Installeer:  Windows: winget install Gitleaks.Gitleaks   macOS: brew install gitleaks\n' >&2
+  exit 1
+fi
+if ! gitleaks git --pre-commit --staged --redact --no-banner --verbose; then
+  fout "gitleaks vond iets dat op een geheim lijkt (hierboven, gemaskeerd)."
+  printf 'Haal het weg, zet het in .env, en gebruik in de code een variabele.\n' >&2
+  printf 'Stond het al eerder in Git of op GitHub? Dan is het gelekt: vervang het (roteren).\n' >&2
+  printf 'Denk je dat het vals alarm is? Overleg met je begeleider; zet zelf geen uitzondering.\n' >&2
+  exit 1
+fi
+
+exit 0

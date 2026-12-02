@@ -1,0 +1,57 @@
+#!/bin/sh
+# SafeCoding pre-push: draait vóór elke push, op je eigen laptop.
+#  1. Niet rechtstreeks naar main: main is wat live staat, daar kom je via een pull request.
+#  2. Geheimen-scan over alle commits die je gaat pushen.
+#  3. De tests moeten groen zijn.
+# Deze hook hoort bij de guardrails. Overslaan met --no-verify doe je niet; de AI mag het niet.
+
+fout() { printf '\n\033[31mPUSH GEBLOKKEERD\033[0m %s\n' "$1" >&2; }
+nul=0000000000000000000000000000000000000000
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  fout "gitleaks is niet geïnstalleerd, dus de geheimen-scan kan niet draaien."
+  printf 'Installeer:  Windows: winget install Gitleaks.Gitleaks   macOS: brew install gitleaks\n' >&2
+  exit 1
+fi
+
+# Git geeft per ref een regel: <lokale ref> <lokale sha> <remote ref> <remote sha>
+while read -r lokaal_ref lokaal_sha remote_ref remote_sha; do
+  [ -z "$lokaal_sha" ] && continue
+  case "$lokaal_sha" in *[!0]*) ;; *) continue ;; esac   # een branch verwijderen: niets te scannen
+
+  # 1. main alleen via een pull request (de allereerste push van een nieuwe repo mag wel).
+  if [ "$remote_ref" = "refs/heads/main" ] || [ "$remote_ref" = "refs/heads/master" ]; then
+    case "$remote_sha" in
+      *[!0]*)
+        fout "Rechtstreeks naar main pushen mag niet."
+        printf 'Werk op een branch en maak een pull request:\n' >&2
+        printf '  git switch -c mijn-wijziging\n  git push -u origin mijn-wijziging\n' >&2
+        printf 'Daarna op GitHub de pull request openen; de workflow "veiligheid" controleert hem.\n' >&2
+        exit 1 ;;
+    esac
+  fi
+
+  # 2. Geheimen in de commits die je pusht.
+  case "$remote_sha" in
+    *[!0]*) bereik="$remote_sha..$lokaal_sha" ;;
+    *) bereik="$lokaal_sha" ;;                    # nieuwe branch: hele geschiedenis tot hier
+  esac
+  if ! gitleaks git --log-opts="$bereik" --redact --no-banner --verbose; then
+    fout "gitleaks vond iets dat op een geheim lijkt in een commit die je wilt pushen."
+    printf 'Dat geheim staat in je lokale Git-geschiedenis. Push niet, vervang het geheim (roteren)\n' >&2
+    printf 'en vraag je begeleider hoe je de commit opruimt.\n' >&2
+    exit 1
+  fi
+done
+
+# 3. Tests. Rood = niet pushen: dan gaat er ook niets kapots naar GitHub.
+if [ -f package.json ] && grep -q '"test"[[:space:]]*:' package.json; then
+  printf 'Tests draaien (npm test)...\n' >&2
+  if ! npm test --silent; then fout "npm test faalt. Maak de tests eerst groen."; exit 1; fi
+fi
+if [ -f requirements.txt ] && command -v pytest >/dev/null 2>&1; then
+  printf 'Tests draaien (pytest)...\n' >&2
+  if ! pytest -q; then fout "pytest faalt. Maak de tests eerst groen."; exit 1; fi
+fi
+
+exit 0
