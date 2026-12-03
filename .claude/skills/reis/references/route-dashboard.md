@@ -106,6 +106,11 @@ data-register, doelbinding, minimalisatie, bewaartermijn, DPIA.
    code er is. Draai hem: rood.
 3. Dan de code. Draai: groen. Commit.
 4. Voeg een randgeval toe: lege lijst, één taak, een taak zonder categorie.
+5. **Dependabot voor je packages.** Nu er een `package.json` (of `requirements.txt`) is:
+   laat hem in `.github/dependabot.yml` zelf het `#` weghalen bij `npm` (of `pip`), en dat
+   via een pull request committen. Leg uit waarom het daarvoor uit stond (zonder
+   package-bestand faalt Dependabot) en wat de cooldown doet. Jij mag dat bestand niet
+   wijzigen; dat houden de guardrails tegen.
 
 **Checkvragen**
 1. Waarom schrijf je de test vóór de code?

@@ -4,31 +4,36 @@
 # cooldown: een nieuwe versie pas na een paar dagen voorstellen. Wordt een package gekaapt
 # en een besmette versie uitgebracht, dan is die meestal binnen een paar dagen ontdekt en
 # weggehaald. Beveiligingsupdates komen wel meteen.
+#
+# Standaard staan alleen de GitHub Actions aan: een nieuwe kopie van de gids heeft nog geen
+# package.json, requirements.txt of Dockerfile, en dan faalt Dependabot voor die soorten.
+# Heb je er een (route dashboard, hoofdstuk 5), haal dan zelf het # weg voor die soort
+# (Claude mag dit bestand niet wijzigen) en commit het via een pull request.
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 5
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
     cooldown:
       default-days: 7
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: monthly
-    cooldown:
-      default-days: 7
+#  - package-ecosystem: npm
+#    directory: /
+#    schedule:
+#      interval: weekly
+#    cooldown:
+#      default-days: 7
+#    open-pull-requests-limit: 5
+#  - package-ecosystem: pip
+#    directory: /
+#    schedule:
+#      interval: weekly
+#    cooldown:
+#      default-days: 7
+#    open-pull-requests-limit: 5
+#  - package-ecosystem: docker
+#    directory: /
+#    schedule:
+#      interval: monthly
+#    cooldown:
+#      default-days: 7
