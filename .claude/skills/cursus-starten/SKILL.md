@@ -1,6 +1,6 @@
 ---
 name: cursus-starten
-description: Voor de begeleider - zet de SafeCoding-reis klaar voor een collega - een private kopie van de gids, het issue op zijn naam, en een mail met stap 0. Gebruik bij "start de cursus voor Sam", "zet SafeCoding klaar voor", "nodig X uit voor de reis", "nieuwe deelnemer". Niet voor de leerling zelf; die begint met hallo.
+description: Voor de begeleider - zet de SafeCoding-reis klaar voor een collega (een private kopie van de gids, het issue op zijn naam) en zet later de nieuwste versie van de gids in alle cursussen. Gebruik bij "start de cursus voor Sam", "zet SafeCoding klaar voor", "nodig X uit voor de reis", "nieuwe deelnemer", "werk de cursussen bij". Niet voor de leerling zelf; die begint met hallo.
 ---
 
 # Een cursus starten voor een collega
@@ -27,3 +27,15 @@ een leerling). Het script is `scripts/cursus-starten.mjs`; het gebruikt de GitHu
 Werkt een stap niet (geen rechten om repo's te maken in de organisatie, Actions uit): zeg
 welke stap en verwijs naar `docs/00-inrichten-voor-je-msp.md`, stap 1. Probeer geen
 andere weg.
+
+## De cursussen bijwerken
+
+Bij "werk de cursussen bij" of "zet de nieuwe versie bij iedereen": in de map van de gids,
+bijgewerkt (`git pull`), met de GitHub CLI ingelogd als de eigenaar van de kopieën.
+
+1. Dry run: `node scripts/cursus-bijwerken.mjs`. Laat zien welke kopieën en welke bestanden
+   veranderen. Leg uit: alleen de bestanden van de gids; het werk en `voortgang.md` van de
+   collega blijven staan.
+2. Na een "ja": hetzelfde met `--uitvoeren`.
+3. Zeg dat Claude bij elke collega de nieuwe versie aan het begin van de volgende sessie
+   ophaalt (skill `eerste-keer`).
