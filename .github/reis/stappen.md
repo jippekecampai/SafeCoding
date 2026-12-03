@@ -11,9 +11,19 @@ Houd ze kort: de echte uitleg geeft Claude (skill reis). Dit bestand hoort bij d
 <!-- kaart: intro -->
 # Welkom bij SafeCoding, @{{login}}
 
-{{wie}} Claude leert je stap voor stap
-veilig bouwen met AI in Azure. Jij doet het werk, Claude legt uit en kijkt mee. Na elk
-hoofdstuk krijg je een mail met je volgende stap.
+{{wie}}
+
+Je leert eerst **veilig werken met AI**: hoe Claude werkt, wat hij wel en niet mag, en hoe
+de guardrails jou en je klanten beschermen, met geheimen en persoonsgegevens als eerste.
+Daarna pas je dat toe in **Azure**, in je eigen resourcegroep. Aan het eind maak je één klus
+uit je eigen werk sneller, met een script dat je zelf snapt.
+
+| Wie | Wat |
+|---|---|
+| Jij | Doet het werk zelf, op je eigen laptop |
+| Claude | Legt uit, kijkt mee en stelt de vragen |
+| Cai (ik) | Stuurt je na elk hoofdstuk een mail met je volgende stap |
+| Je begeleider | Ziet hoe ver je bent |
 
 {{start}}
 

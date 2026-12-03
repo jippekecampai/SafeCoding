@@ -7,7 +7,7 @@ import { branchActie, BRANCH } from "./starten.mjs";
 const basis = { leerling: "sam-jansen", owner: "VelzArt", naam: "safecoding-sam-jansen", template: "VelzArt/SafeCoding", begeleider: "erik-b" };
 
 test("argumenten: gebruikersnaam (ook met @), opties en --uitvoeren", () => {
-  assert.deepEqual(leesArgumenten(["@sam-jansen", "--owner", "VelzArt", "--uitvoeren"]), { leerling: "sam-jansen", owner: "VelzArt", naam: "", uitvoeren: true });
+  assert.deepEqual(leesArgumenten(["@sam-jansen", "--owner", "VelzArt", "--uitvoeren"]), { leerling: "sam-jansen", owner: "VelzArt", naam: "", begeleider: "", uitvoeren: true });
   assert.equal(leesArgumenten([]).uitvoeren, false, "standaard een dry run");
 });
 
@@ -46,4 +46,11 @@ test("cursus voor jezelf: geen uitnodiging (de eigenaar kan geen medewerker word
   const p = plan({ ...basis, leerling: "Erik-B" });
   assert.ok(!p.some((s) => s.gh.includes("api")));
   assert.equal(plan({ ...basis, leerling: "velzart" }).some((s) => s.gh.includes("api")), false);
+});
+
+test("gedeeld account als eigenaar: de begeleider krijgt ook toegang", () => {
+  const p = plan({ ...basis, owner: "Github-campai", template: "Github-campai/SafeCoding", begeleider: "jippekecampai", begeleiderToegang: true });
+  const toegang = p.filter((s) => s.gh.includes("api")).map((s) => s.gh[3]);
+  assert.deepEqual(toegang, ["repos/Github-campai/safecoding-sam-jansen/collaborators/sam-jansen", "repos/Github-campai/safecoding-sam-jansen/collaborators/jippekecampai"]);
+  assert.equal(leesArgumenten(["sam", "--begeleider", "@jippekecampai"]).begeleider, "jippekecampai");
 });

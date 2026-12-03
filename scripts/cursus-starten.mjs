@@ -6,6 +6,9 @@
 //   node scripts/cursus-starten.mjs sam-jansen --uitvoeren     (doet het echt)
 //
 // Opties: --owner <organisatie> (standaard: de eigenaar van jullie gids)
+//         --begeleider <naam>   (standaard: wie de GitHub CLI gebruikt. Met deze optie krijgt
+//                                de begeleider ook toegang en dus de mails: nodig als de
+//                                eigenaar een gedeeld account is, zoals Github-campai)
 //         --naam <repo>         (standaard: safecoding-<gebruikersnaam>)
 //
 // Wat er gebeurt:
@@ -24,19 +27,20 @@ export const gebruiker = (x) => (/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(Stri
 const repoNaamOk = (x) => /^[A-Za-z0-9._-]{1,100}$/.test(String(x || "")) && !/^\.+$/.test(x);
 
 export function leesArgumenten(argv) {
-  const uit = { leerling: "", owner: "", naam: "", uitvoeren: false };
+  const uit = { leerling: "", owner: "", naam: "", begeleider: "", uitvoeren: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--uitvoeren") uit.uitvoeren = true;
     else if (a === "--owner") uit.owner = argv[++i] || "";
     else if (a === "--naam") uit.naam = argv[++i] || "";
+    else if (a === "--begeleider") uit.begeleider = (argv[++i] || "").replace(/^@/, "");
     else if (!a.startsWith("--") && !uit.leerling) uit.leerling = a.replace(/^@/, "");
   }
   return uit;
 }
 
 // De gh-commando's, in volgorde. Geen shell: elke waarde is een los argument.
-export function plan({ leerling, owner, naam, template, begeleider }) {
+export function plan({ leerling, owner, naam, template, begeleider, begeleiderToegang = false }) {
   if (!gebruiker(leerling)) throw new Error("Geef de GitHub-gebruikersnaam van je collega, bijvoorbeeld: sam-jansen");
   if (!gebruiker(owner)) throw new Error("Onbekende owner. Geef --owner <organisatie>.");
   if (!repoNaamOk(naam)) throw new Error("Ongeldige repo-naam. Geef --naam <naam>.");
@@ -49,6 +53,11 @@ export function plan({ leerling, owner, naam, template, begeleider }) {
     { wat: `LEERLING = ${leerling}`, gh: ["variable", "set", "LEERLING", "--body", leerling, "--repo", repo] },
     ...(gebruiker(begeleider) ? [{ wat: `BEGELEIDER = ${begeleider}`, gh: ["variable", "set", "BEGELEIDER", "--body", begeleider, "--repo", repo] }] : []),
     ...(zelf ? [] : [{ wat: `${leerling} toegang geven (schrijven)`, gh: ["api", "--method", "PUT", `repos/${repo}/collaborators/${leerling}`, "-f", "permission=push"] }]),
+    // Is de begeleider niet de eigenaar (bijvoorbeeld een gedeeld account als eigenaar), dan
+    // krijgt hij ook toegang: anders ziet hij het issue niet en krijgt hij geen mails.
+    ...(begeleiderToegang && gebruiker(begeleider) && begeleider.toLowerCase() !== owner.toLowerCase() && begeleider.toLowerCase() !== leerling.toLowerCase()
+      ? [{ wat: `${begeleider} (begeleider) toegang geven (schrijven)`, gh: ["api", "--method", "PUT", `repos/${repo}/collaborators/${begeleider}`, "-f", "permission=push"] }]
+      : []),
     { wat: "Cai starten (het issue met stap 0)", gh: ["workflow", "run", "reis.yml", "--repo", repo], wachtOpWorkflow: true },
   ];
 }
@@ -67,7 +76,7 @@ function hoofd(argv) {
   }
   let stappen;
   try {
-    stappen = plan({ leerling: arg.leerling, owner: arg.owner || template.split("/")[0], naam: arg.naam || `safecoding-${arg.leerling.toLowerCase()}`, template, begeleider });
+    stappen = plan({ leerling: arg.leerling, owner: arg.owner || template.split("/")[0], naam: arg.naam || `safecoding-${arg.leerling.toLowerCase()}`, template, begeleider: arg.begeleider || begeleider, begeleiderToegang: !!arg.begeleider });
   } catch (e) {
     console.error(e.message);
     return 1;
