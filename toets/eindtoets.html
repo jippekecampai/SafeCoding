@@ -188,6 +188,7 @@ const U = {
   nietGeladen: ['De uitslagen konden niet geladen worden.', 'The results couldn\'t be loaded.'], terug: ['Terug naar de toets', 'Back to the test'],
   kaart: ['SafeCoding eindtoets', 'SafeCoding final test'], naam: ['Naam', 'Name'], datum: ['Datum', 'Date'], uitslag: ['Uitslag', 'Result'],
   ws: [['Waar', 'Niet waar'], ['True', 'False']], wof: ['Waar of niet waar?', 'True or false?'],
+  terugTekst: ['Welkom terug! Je gaat verder waar je was.', 'Welcome back! You\'re continuing where you left off.'], vanVoren: ['Opnieuw beginnen', 'Start over'],
 };
 const u = (k) => L(U[k]);
 
@@ -346,6 +347,35 @@ const S = nieuweStaat();
 const maxXp = F.reduce((n, s) => n + (s.t === 'kies' || s.t === 'tik' ? 10 : s.t === 'reeks' ? 30 : s.t === 'open' ? 20 : 0), 0);
 let caps = { db: null, user: null, sample: null, downloads: null }, uid = null;
 
+/* ---------- Voortgang onthouden: privé in de opslag van claude.ai, anders in de browser ---------- */
+let bewaardOp = 0, welkomTerug = false, schrijfRij = Promise.resolve(), wachtend = null;
+const voortgangRef = () => (caps.db && uid ? caps.db.doc('data/users/' + uid + '/voortgang') : null);
+function momentopname() {
+  return { i: S.i, xp: S.xp, fouten: S.fouten, klaar: S.klaar, open: S.open, levelFouten: S.levelFouten, opgeslagen: S.opgeslagen, bewaardOp: Date.now() };
+}
+function bewaarVoortgang() {
+  const m = momentopname(); bewaardOp = m.bewaardOp;
+  try { localStorage.setItem('sc-voortgang', JSON.stringify(m)); } catch (e) { /* geen browseropslag */ }
+  const ref = voortgangRef(); if (!ref) return;
+  const eerst = wachtend === null; wachtend = m;
+  if (!eerst) return; // er staat al een schrijfactie klaar: die neemt de nieuwste stand mee
+  schrijfRij = schrijfRij.then(async () => { const data = wachtend; wachtend = null; try { await ref.set(data); } catch (e) { /* lukt het niet, dan blijft de browserkopie */ } });
+}
+function herstel(m) {
+  if (!m || typeof m !== 'object' || !Number.isInteger(m.i) || m.i <= 0 || m.i >= F.length) return false;
+  if (!(Number(m.bewaardOp) > bewaardOp)) return false;
+  Object.assign(S, nieuweStaat(), {
+    i: m.i, xp: Math.max(0, Number(m.xp) || 0), fouten: m.fouten && typeof m.fouten === 'object' ? m.fouten : {}, klaar: m.klaar && typeof m.klaar === 'object' ? m.klaar : {},
+    open: m.open && typeof m.open === 'object' ? m.open : {}, levelFouten: Array.isArray(m.levelFouten) && m.levelFouten.length === 8 ? m.levelFouten.map((x) => Number(x) || 0) : Array(8).fill(0), opgeslagen: !!m.opgeslagen,
+  });
+  // Een half afgemaakte reeks of open vraag begint opnieuw bij die stap.
+  bewaardOp = Number(m.bewaardOp); welkomTerug = F[S.i].t !== 'slot'; $('xpN').textContent = S.xp; huidigeScene = ''; return true;
+}
+function vanVoren() {
+  Object.assign(S, nieuweStaat()); $('xpN').textContent = 0; huidigeScene = ''; welkomTerug = false;
+  bewaarVoortgang(); render();
+}
+
 const doek = $('doek');
 function tekenScene(sc) {
   zaad = 7;
@@ -396,6 +426,11 @@ function render() {
   } else if (s.t === 'open') renderOpen(s);
   else if (s.t === 'eind') renderEind(s);
   else renderSlot();
+  if (welkomTerug) {
+    const p = document.createElement('span'); p.className = 'ok'; p.style.marginTop = '0'; p.style.marginBottom = '8px'; p.textContent = u('terugTekst') + ' ';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'knop'; b.style.cssText = 'padding:4px 10px;font-size:13px;margin-top:6px'; b.textContent = u('vanVoren');
+    b.addEventListener('click', vanVoren); p.append(b); bel.prepend(p);
+  }
 }
 function sterren(n) { const x = S.levelFouten[n]; return x === 0 ? 3 : x <= 2 ? 2 : 1; }
 function xpErbij(n) { S.xp += n; $('xpN').textContent = S.xp; const x = $('xp'); x.classList.remove('bons'); void x.offsetWidth; x.classList.add('bons'); }
@@ -461,7 +496,7 @@ async function beoordeel(s, o) {
   } catch (e) {
     o.oordeel = 'open'; o.feedback = e && e.code === 'rate_limited' ? u('druk') : u('kanNiet');
   }
-  knop.disabled = false; toonOordeel(o); $('volgende').disabled = false;
+  knop.disabled = false; toonOordeel(o); $('volgende').disabled = false; bewaarVoortgang();
 }
 
 /* ---------- Einde level en slot ---------- */
@@ -512,9 +547,9 @@ async function download() {
 
 $('volgende').addEventListener('click', () => {
   const s = F[S.i];
-  if (s.t === 'slot') { Object.assign(S, nieuweStaat()); $('xpN').textContent = 0; huidigeScene = ''; render(); return; }
+  if (s.t === 'slot') { vanVoren(); return; }
   if (s.t === 'reeks' && !S.klaar[S.i]) return;
-  S.i++; S.reeksStap = 0; S.reeksGoed = []; render();
+  welkomTerug = false; S.i++; S.reeksStap = 0; S.reeksGoed = []; bewaarVoortgang(); render();
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' && document.activeElement?.tagName !== 'TEXTAREA' && !$('volgende').disabled && !$('spel').hidden) $('volgende').click(); });
 $('taalKnop').addEventListener('click', () => {
@@ -553,6 +588,7 @@ $('beheerKnop').addEventListener('click', openPaneel);
 $('terug').addEventListener('click', () => { $('paneel').hidden = true; $('spel').hidden = false; });
 
 /* ---------- Start ---------- */
+try { herstel(JSON.parse(localStorage.getItem('sc-voortgang') || 'null')); } catch (e) { /* niets bewaard */ }
 vulVast(); render();
 (async () => {
   if (!window.claude || !window.claude.use) { vulVast(); return; }
@@ -560,7 +596,10 @@ vulVast(); render();
   caps = { db, user, sample, downloads };
   if (user) { uid = await user.id(); if (await user.canEdit()) $('beheerKnop').hidden = false; }
   if (!db || !uid) $('privacy').textContent = u('geenOpslag'); else $('privacy').textContent = u('privacy');
-  if (F[S.i].t === 'open') render();
+  let hersteld = false;
+  const ref = voortgangRef();
+  if (ref) { try { const snap = await ref.get(); if (snap.exists) hersteld = herstel(snap.data()); } catch (e) { /* alleen de browserkopie */ } }
+  if (hersteld || F[S.i].t === 'open') render();
 })();
 }
 </script>
