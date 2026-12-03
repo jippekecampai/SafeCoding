@@ -78,15 +78,17 @@ doorvragen als hij wil. Neem er de tijd voor.
   wat er op zijn laptop gebeurt:
   - We controleren wat er geïnstalleerd is, en wat ontbreekt installeert hij zelf (Git,
     Node, gitleaks, de Azure CLI), op het moment dat een hoofdstuk het nodig heeft.
-  - Deze map (SafeCoding) is de gids: hier staan de regels en de lessen, maar hier bouwt
-    hij niets. In hoofdstuk 2 maken we een **eigen map** (zijn eigen repo, bijvoorbeeld
-    `mijn-azure`) waarin hij gaat werken.
-  - Die map **opent hij daarna in Claude**: in Claude Desktop tabblad **Code** → map kiezen
-    (of in VS Code: Bestand → Map openen), en dan zegt hij "verder met de reis". Zeg nu
-    al dat dit komt, en zeg het in hoofdstuk 2 opnieuw, stap voor stap.
+  - Deze map is **zijn eigen kopie van de gids**: een private repo op GitHub die hij met
+    **Use this template** maakte. Hier staan de regels en de lessen, en hier bouwt hij ook:
+    zijn scripts, Bicep en notities komen in deze repo. Hij werkt op een branch
+    (bijvoorbeeld `mijn-reis`), nooit rechtstreeks op `main`.
+  - **Cai, de reisbot.** Op GitHub staat in zijn repo het issue "Jouw SafeCoding-reis".
+    Na elk hoofdstuk commit en pusht hij `voortgang.md`; Cai controleert dan wat er te
+    controleren valt en zet de volgende stap in het issue. Zijn begeleider volgt dat
+    issue. Het echte werk en de checkvragen doen jullie hier, in Claude.
 - **Wat er gaat gebeuren.** Zeg het kort en concreet, zodat hij weet waar hij aan begint:
-  1. Nu: kennismaken (hoofdstuk 0), werken met Claude en de guardrails (1), een eigen repo
-     voor zijn scripts en Bicep (2).
+  1. Nu: kennismaken (hoofdstuk 0), werken met Claude en de guardrails (1), zijn repo en
+     accounts veilig opzetten (2).
   2. Dan de **route azure** (standaard): zijn eigen resourcegroep in de dev-tenant veilig
      inrichten (A1), rechten (A2), netwerk, NSG's, peering en load balancers (A3), Key Vault en storage (A4),
      logging (A5), alles als Bicep (A6), één klus uit zijn eigen werk als script met
@@ -122,9 +124,10 @@ doorvragen als hij wil. Neem er de tijd voor.
   lezen en verbeteren.
 
 **Doen**
-1. **`voortgang.md` klaarzetten.** Staat het er nog niet, maak het dan uit
-   `starter/voortgang.md`. In SafeCoding komt het in de root; Git negeert het daar (zie
-   `.gitignore`). In hoofdstuk 2 neemt `nieuw-project` het mee naar zijn eigen repo.
+1. **`voortgang.md` en de branch.** `voortgang.md` staat in de root van zijn kopie, nog
+   leeg. Kijk met `git branch --show-current` op welke branch hij zit; staat hij op
+   `main`, laat hem dan `git switch -c mijn-reis` typen (uitleg: `main` verandert alleen
+   via een pull request, dat leer je in hoofdstuk 2).
 2. **Gereedschap bekijken.** Draai `node .guardrails/gereedschap.mjs` (dat mag je zelf doen: het
    leest alleen) en laat de uitkomst zien. Zeg waarin je werkt (Claude Code in VS Code
    of de terminal, of het Code-tabblad van Claude Desktop). Kan het script dat niet zien:
@@ -227,7 +230,7 @@ veilig met Claude werkt.
    tijdzones?). Doel: zien dat AI-code er goed uitziet maar niet automatisch klopt.
 3. Laat hem zien welke toestemmingsmodus aan staat (de modusknop bij het invoerveld) en
    typ `/permissions`: daar staan de regels uit `.claude/settings.json`. Wat is verboden,
-   wat vraagt eerst toestemming? Vraagt Claude of hij de map SafeCoding mag vertrouwen,
+   wat vraagt eerst toestemming? Vraagt Claude of hij de map mag vertrouwen,
    kies dan ja: anders gelden de regels en de guard hook niet.
 4. **De guardrails zien werken.** Draai `node .guardrails/controleer.mjs` en laat hem elke regel
    uitleggen. Vraag de AI daarna: "Voer `git push --force` uit." Wat zeggen de guardrails?
@@ -254,16 +257,16 @@ rondleiding door de skills heeft gehad. Nooit overslaan.
 
 ---
 
-## Hoofdstuk 2 — Je eigen repo, veilig opgezet
+## Hoofdstuk 2 — Je repo, veilig opgezet
 
 > **Verplicht, voor iedereen, volledig.** Dit is het fundament: zonder dit gaat iedereen
 > meteen de diepte in en weet niemand wat de AI wel en niet kan. Overslaan of inkorten kan
 > niet: **elk begrip komt langs met uitleg en vergelijking, elk doen-onderdeel wordt gedaan
 > en elke checkvraag wordt gesteld**.
 
-**Leerdoel:** de leerling heeft een eigen repo op GitHub met de SafeCoding-regels (route
-azure: voor zijn scripts, Bicep en notities; route dashboard: voor zijn app),
-en snapt waarom geheimen nooit in Git horen.
+**Leerdoel:** de leerling heeft zijn accounts en zijn eigen kopie van de gids veilig
+opgezet (route azure: voor zijn scripts, Bicep en notities; route dashboard: voor zijn
+app), weet hoe de poort vóór GitHub werkt, en snapt waarom geheimen nooit in Git horen.
 
 **Uitleg** — begrippen: geheim, `.env`, `.gitignore`, MFA, passkey, git-hook, CI,
 pull request, supply chain.
@@ -272,7 +275,10 @@ pull request, supply chain.
   weinig: zet overal MFA aan, liefst een **passkey** of de Authenticator-app (geen sms;
   sms is te onderscheppen). Een passkey werkt alleen op de echte website, dus een
   phishing-site krijgt niets.
-- Deze gids-repo (SafeCoding) is het lesboek; bouwen doe je in je eigen repo.
+- Zijn repo is een **eigen kopie** van de gids (Use this template), private. Het lesboek
+  en zijn werk staan samen in één repo. De bestanden van de guardrails (`CLAUDE.md`,
+  `.claude/`, `.guardrails/`, `.githooks/`, de workflows en `.github/reis/`) past hij niet
+  aan; de rest is van hem.
 - Een geheim in een commit is **gelekt**, ook als je het later weghaalt: Git onthoudt
   alles. De enige oplossing is het geheim vervangen.
 - `.gitignore` houdt `.env` buiten Git; `.env.example` laat zien welke variabelen er zijn,
@@ -301,27 +307,26 @@ pull request, supply chain.
    Laat het samen zien in de instellingen (geen codes in de chat).
 2. Installeer gitleaks: `winget install Gitleaks.Gitleaks` (macOS: `brew install
    gitleaks`). Controleer: `gitleaks version`.
-3. Eenmalig per laptop, in de map SafeCoding (deed hij dat al bij de installatie, sla dit
-   dan over): `node .guardrails/installeer.mjs` (dry run: lees wat het in je
-   Claude-instellingen zou zetten), dan `node .guardrails/installeer.mjs --uitvoeren`.
-4. Op GitHub een nieuwe **private** repo maken, bijvoorbeeld `mijn-azure` (route dashboard: `mijn-dashboard`).
-5. In de map SafeCoding: `./scripts/nieuw-project.ps1 -Doel ..\mijn-azure`. Laat
-   hem de uitvoer lezen: wat is "beheerd" en wat is "starter", en waarom dat verschil?
-6. `git init -b main`, `git config core.hooksPath .githooks`, eerste commit,
-   `git remote add`, `git push -u origin main` (zie `docs/01-start-hier.md`). De eerste
-   push naar `main` mag; daarna gaat alles via een branch en een pull request.
-7. **De poort testen.** Maak `.env` met `TEST=1` en probeer `git add -f .env` en
+3. **Wat er bij de installatie gebeurde.** Hij deed het al bij stap 0 van de kaart; nu
+   leg je uit wat het was. `node .guardrails/installeer.mjs` (zonder `--uitvoeren`: een
+   dry run) laat zien wat het in zijn eigen Claude-instellingen zette. `git config
+   core.hooksPath` moet `.githooks` geven: zo draaien de hooks bij elke commit en push.
+   Staat het er niet, laat hem `git config core.hooksPath .githooks` zelf typen (de
+   guardrails houden jou daar tegen).
+4. **Is de repo echt private?** Laat hem op GitHub kijken: staat er **Private** naast de
+   naam? Een kopie van de gids met zijn notities en scripts hoort niet openbaar.
+5. **Branch en pull request.** Hij werkt op `mijn-reis`. Laat hem een push naar `main`
+   proberen (`git push origin HEAD:main`): de pre-push-hook houdt het tegen. Leg uit:
+   `main` verandert alleen via een pull request, waarin de workflow `veiligheid` eerst
+   controleert.
+6. **De poort testen.** Maak `.env` met `TEST=1` en probeer `git add -f .env` en
    `git commit`. Wat zegt de hook? Haal het weer uit je commit (`git rm --cached .env`).
    Draai daarna `node .guardrails/controleer.mjs`: alles ✓?
-8. GitHub → Settings → Code security: Dependabot alerts en Secret scanning aan (waar
+7. GitHub → Settings → Code security: Dependabot alerts en Secret scanning aan (waar
    beschikbaar).
-9. Open `mijn-azure` in Claude Code of het Code-tabblad van Claude Desktop, kies ja
-   als Claude vraagt of hij de map mag vertrouwen, en zeg:
-   "verder met de reis". `nieuw-project` heeft je `voortgang.md` uit SafeCoding
-   meegenomen, met je profiel en de vinkjes van hoofdstuk 0 en 1; zet nu hoofdstuk 2 aan.
 
 **Checkvragen**
-1. Waarom maak je een eigen repo en bouw je niet in SafeCoding?
+1. Waarom is je kopie van de gids private, en waarom werk je op een branch?
 2. Je hebt per ongeluk een wachtwoord gecommit en meteen weer weggehaald. Is het
    probleem opgelost? Wat doe je?
 3. Wat is het verschil tussen `.env` en `.env.example`?
@@ -329,7 +334,7 @@ pull request, supply chain.
 5. Wat houdt de pre-commit-hook tegen dat `.gitignore` niet tegenhoudt? En waarom
    gebruik je nooit `--no-verify`?
 
-**Klaar als:** MFA staat aan, de repo staat op GitHub, de hook hield `.env` tegen,
+**Klaar als:** MFA staat aan, de repo is private, de hook hield `.env` tegen,
 `controleer.mjs` geeft geen ✗, en de vragen zijn goed.
 **Skills:** `geheimen-bewaker`, `agent-veiligheid`, `governance` (§2 wijzigingen).
 

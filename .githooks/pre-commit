@@ -2,7 +2,7 @@
 # SafeCoding pre-commit: draait vóór elke commit, op je eigen laptop.
 # Een geheim dat hier wordt tegengehouden, komt nooit in Git en dus nooit op GitHub.
 #
-# Aanzetten (doet scripts/nieuw-project al):  git config core.hooksPath .githooks
+# Aanzetten (eenmalig na git clone):  git config core.hooksPath .githooks
 # Deze hook hoort bij de guardrails. Overslaan met --no-verify doe je niet; de AI mag het niet.
 
 fout() { printf '\n\033[31mCOMMIT GEBLOKKEERD\033[0m %s\n' "$1" >&2; }

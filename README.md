@@ -16,6 +16,36 @@ uitleg: neem er de tijd voor.
 > Gebruik je de gids in je bedrijf, bijvoorbeeld met je collega's of voor klanten, dan heb
 > je een commerciële licentie nodig. Zie [Licentie](#licentie).
 
+## 🚀 Start je reis
+
+Je maakt een **eigen kopie** van de gids. Daarin opent **Cai**, de reisbot, het issue
+**Jouw SafeCoding-reis** met de eerste stap. Je werkt op je eigen laptop met Claude, zonder
+codespace. Na elke stap push je je voortgang, en Cai controleert die en zet de volgende stap
+klaar. Je begeleider volgt het issue mee.
+
+[![Start je reis](https://img.shields.io/badge/Start%20je%20reis-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](../../generate)
+
+1. Klik op **Start je reis** (of rechtsboven **Use this template → Create a new repository**).
+   - **Owner:** jijzelf, of de organisatie van je MSP (je begeleider zegt welke).
+   - **Repository name:** bijvoorbeeld `safecoding-sam`.
+   - Kies **Private**: je notities en scripts horen niet openbaar.
+   - Klik **Create repository**.
+2. Wacht ongeveer twintig seconden en open in je nieuwe repo **Issues → Jouw SafeCoding-reis**.
+   Ziet het issue er nog niet, ververs dan de pagina. Cai zet daar stap 0 klaar: installeren,
+   je kopie ophalen en **hallo** zeggen tegen Claude.
+3. Volg de stappen. Het echte werk doe je met Claude, en Cai houdt bij waar je bent.
+
+> Zit je al in je eigen kopie? [Ga naar je reis →](../../issues)
+
+| Wie | Wat |
+|---|---|
+| 🧑‍💻 Jij | Doet het werk zelf, op je laptop |
+| 🧠 Claude | Legt uit, kijkt mee, stelt de checkvragen en zet het vinkje in `voortgang.md` |
+| 🤖 Cai | Kijkt mee vanaf GitHub: na elke push controleert hij je stap en zet hij de volgende klaar |
+| 👀 Je begeleider | Volgt je issue |
+
+Hieronder staat alles nog een keer om na te lezen.
+
 ## 1. Installeren (eenmalig)
 
 🖥️ **Open een terminal:** druk op <kbd>⊞ Win</kbd>, typ `Terminal` en druk op <kbd>Enter</kbd>.
@@ -29,13 +59,20 @@ winget install Anthropic.Claude Git.Git OpenJS.NodeJS.LTS Gitleaks.Gitleaks Micr
 
 🔄 **Sluit de terminal en open een nieuwe**, anders kent hij `git` en `node` nog niet.
 
-📥 **De gids ophalen** en de guardrails ook in je eigen Claude-instellingen zetten:
+📥 **Je kopie ophalen**, de git-hooks aanzetten en de guardrails ook in je eigen
+Claude-instellingen zetten. Gebruik de naam van **jouw** kopie (Cai zet het commando met de
+juiste naam in je issue):
 
 ```powershell
-git clone https://github.com/jippekecampai/SafeCoding.git
-cd SafeCoding
+git clone https://github.com/JOUW-NAAM/safecoding-sam.git
+cd safecoding-sam
+git config core.hooksPath .githooks
 node .guardrails/installeer.mjs --uitvoeren
+git switch -c mijn-reis
 ```
+
+Je werkt op de branch `mijn-reis`. Rechtstreeks naar `main` pushen houdt de gids tegen;
+`main` verandert alleen via een pull request.
 
 🔑 **Claude Desktop:** log in met je werkaccount. Heeft je MSP een koppeling (MCP) met de
 PSA, zet die dan aan; je begeleider zegt welke.
@@ -67,8 +104,8 @@ elk commando dat iets aanmaakt.
 
 ## 2. Beginnen: zeg "hallo"
 
-1. 🧑‍💻 Open **Claude Desktop** → tabblad **Code** → lokale sessie → map `SafeCoding`.
-   Vraagt Claude of hij de map mag vertrouwen: ja.
+1. 🧑‍💻 Open **Claude Desktop** → tabblad **Code** → lokale sessie → de map van je kopie
+   (bijvoorbeeld `safecoding-sam`). Vraagt Claude of hij de map mag vertrouwen: ja.
 2. 👋 Typ **hallo**.
 
 Dan gebeurt dit:
@@ -85,8 +122,9 @@ Dan gebeurt dit:
   doet iedereen, en daarna elk hoofdstuk van je route, in volgorde. Iedereen krijgt de
   volledige uitleg; je slaat niets over.
 
-Je voortgang staat in `voortgang.md`. Stoppen mag altijd; volgende keer: **"verder met de
-reis"**.
+Je voortgang staat in `voortgang.md` en in je issue. Na elk hoofdstuk commit en push je
+`voortgang.md`; Cai reageert in het issue. Stoppen mag altijd; volgende keer: **"verder met
+de reis"**.
 
 ## Belangrijk
 
@@ -107,6 +145,8 @@ reis"**.
 | [`.claude/settings.json`](.claude/settings.json) | Permissions en de PreToolUse-hook |
 | [`.guardrails/`](.guardrails/) | De guardrails (hook, checks, tests) |
 | [`.githooks/`](.githooks/) | Geen secret in een commit, niet direct naar `main` |
+| [`.github/reis/`](.github/reis/) | Cai, de reisbot, en de stappen in je issue |
+| [`voortgang.md`](voortgang.md) | Je profiel en hoe ver je bent (Claude vult het in) |
 | [`docs/`](docs/) | [Start hier](docs/01-start-hier.md), [werkwijze](docs/02-werkwijze.md), [Claude Desktop](docs/03-claude-desktop.md) |
 
 Voor begeleiders: echt afdwingen op alle laptops kan met managed settings (Intune,

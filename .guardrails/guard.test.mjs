@@ -144,6 +144,8 @@ test("de guardrails zelf is beschermd tegen schrijven via de shell", () => {
   geblokkeerd("git rm -r .guardrails", "beschermd");
   geblokkeerd("mv .codex/config.toml /tmp/", "beschermd");
   geblokkeerd("cp nieuw.yml .github/workflows/deploy.yml", "beschermd");
+  geblokkeerd("sed -i 's/ernstig = true/ernstig = false/' .github/reis/bot.mjs", "beschermd");
+  toegestaan("echo '- [x] 0. Kennismaking' >> voortgang.md");
   geblokkeerd("echo '{}' > .mcp.json", "beschermd");
   toegestaan("cat CLAUDE.md");
   toegestaan("grep -n guardrails .githooks/pre-commit");

@@ -1,0 +1,37 @@
+# Cai, de reisbot. Draait in jouw kopie van de gids (gemaakt met "Use this template"):
+#  - de eerste keer opent hij het issue "Jouw SafeCoding-reis" met stap 0;
+#  - bij elke push leest hij voortgang.md, controleert de afgevinkte hoofdstukken en zet de
+#    uitkomst en de volgende stap in dat issue.
+# Niet in de template zelf: daar is niemand op reis.
+# Alleen lezen in je code en schrijven in issues; geen geheimen, geen acties van derden.
+# Dit bestand hoort bij de guardrails.
+name: reis
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: reis
+  cancel-in-progress: false
+
+jobs:
+  cai:
+    name: Cai controleert je stap
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Voortgang controleren en het issue bijwerken
+        run: node .github/reis/bot.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

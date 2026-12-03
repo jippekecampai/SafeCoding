@@ -1,27 +1,27 @@
 # 1. Start hier
 
-SafeCoding is je **gids** om veilig met AI te bouwen in Azure. Hij bevat de regels, de
-guardrails en de skills. Bouwen doe je in een **eigen repo**; die maak je in hoofdstuk 2.
+SafeCoding is je **gids** om veilig met AI te bouwen in Azure. Je maakt er een **eigen
+kopie** van (Use this template). Die kopie is je lesboek én je werkplek: de regels, de
+guardrails en de skills staan erin, en jij bouwt er je scripts, Bicep en notities in.
 
 ```
-SafeCoding/            ← de gids (hier bouw je niet in)
+safecoding-sam/        ← jouw kopie van de gids (private, op GitHub en op je laptop)
   CLAUDE.md            ← de regels die Claude altijd volgt
   .claude/skills/      ← de skills (azure-veilig, grill-me, pii-shield, ...)
-  starter/             ← basisbestanden voor je eigen repo
-  scripts/             ← zet alles in je eigen repo
-
-mijn-azure/            ← jouw eigen repo: je scripts, Bicep en notities
-  CLAUDE.md, .claude/  ← gekopieerd uit SafeCoding
+  .guardrails/         ← de guard hook en de controles
+  .github/reis/        ← Cai, de reisbot, en de stappen in je issue
   voortgang.md         ← je profiel en hoe ver je bent
   besluiten.md         ← je keuzes
+  (jouw werk)          ← scripts, main.bicep, notities, of je app
 ```
 
 ## Zo begin je
 
-1. 🖥️ Open een **terminal** (<kbd>⊞ Win</kbd>, typ `Terminal`, <kbd>Enter</kbd>) en installeer en clone
-   zoals in de [README](../README.md).
-2. Open **Claude Desktop** → **Code** → lokale sessie → map `SafeCoding`.
-3. Typ **hallo**.
+1. Maak je kopie met de knop **Start je reis** in de [README](../README.md#-start-je-reis)
+   (private).
+2. Open in je kopie **Issues → Jouw SafeCoding-reis**. Cai zet daar stap 0 klaar:
+   installeren, je kopie clonen, de git-hooks aan, en een branch `mijn-reis`.
+3. Open de map in **Claude Desktop → Code → lokale sessie** en typ **hallo**.
 
 Claude kijkt (met de PSA-koppeling van je MSP, als die er is) wie je bent, vraagt waar je de reis op wilt
 richten en zegt wat er gaat gebeuren:
@@ -30,7 +30,7 @@ richten en zegt wat er gaat gebeuren:
 |---|---|
 | 0 | Kennismaken: profiel, tools, route |
 | 1 | Werken met Claude en de guardrails, een oefening met prompt-injectie |
-| 2 | Je eigen repo, met git-hooks en een geheimen-scan |
+| 2 | Je repo en accounts veilig: MFA, git-hooks, een geheimen-scan |
 | A1–A8 | **Route azure (standaard):** je eigen resourcegroep veilig inrichten (policies, budget, rechten, NSG's, Key Vault, logging), alles als Bicep, en één klus uit je werk als script met dry run |
 
 Wil je liever een eigen app bouwen: zeg het, dan wordt het de **route dashboard**
@@ -43,28 +43,31 @@ ervaren bent; neem er de tijd voor), jij doet het, samen checken, een paar vrage
 Werk niet in de gewone chat van Claude: daar zijn geen guardrails. Zie
 [03-claude-desktop.md](03-claude-desktop.md).
 
-## Naslag: de stappen uit hoofdstuk 2
+## Cai, de reisbot
 
-Dit doe je samen met Claude. Hier staan ze om later terug te lezen.
-
-**Je eigen repo maken.** Maak op GitHub een nieuwe **private** repo, bijvoorbeeld
-`mijn-azure`, en zet de regels erin:
+Na elk hoofdstuk zet Claude het vinkje in `voortgang.md`. Jij commit en pusht dat:
 
 ```powershell
-# vanuit de map SafeCoding
-./scripts/nieuw-project.ps1 -Doel ..\mijn-azure
-cd ..\mijn-azure
-git init -b main
-git config core.hooksPath .githooks     # de git-hooks aan
-node .guardrails/controleer.mjs               # alles ✓?
-git add .
-git commit -m "Start met SafeCoding-regels"
-git remote add origin https://github.com/JOUW-GITHUB-NAAM/mijn-azure.git   # Claude vult je naam in
-git push -u origin main
+git add voortgang.md
+git commit -m "Hoofdstuk A1"
+git push
 ```
 
-Op macOS/Linux: `./scripts/nieuw-project.sh ../mijn-azure`. Zet op GitHub bij
-**Settings → Code security** "Dependabot alerts" en "Secret scanning" aan.
+De workflow **reis** start dan, en Cai reageert in je issue:
+
+- ✅ alles in orde: een tabel met wat hij controleerde, en de kaart voor de volgende stap;
+- ❌ iets klopt nog niet: wat, en hoe je het oplost. Los het op en push opnieuw; Cai werkt
+  dezelfde reactie bij;
+- ⚠️ een tip, geen blokkade.
+
+Cai controleert wat op GitHub te zien is: de guardrails staan er, er staat geen `.env` of
+sleutel in Git, je profiel is ingevuld, en wat een hoofdstuk oplevert (zoals `main.bicep`
+in A6). De checkvragen doet Claude met je; die kan Cai niet zien.
+
+Reageert Cai niet? Kijk bij **Actions** of de workflow **reis** draaide. Staan Actions uit
+in je organisatie, vraag dan je begeleider ze aan te zetten.
+
+## Naslag
 
 **Inloggen bij Azure.** Altijd in de dev-tenant **devtenant.onmicrosoft.com**, nooit in
 de productietenant of bij een klant:
@@ -75,17 +78,26 @@ az login --tenant devtenant.onmicrosoft.com
 az account show --query "{tenant:tenantDefaultDomain, abonnement:name}" -o table
 ```
 
-**Verder in je eigen repo.** Open `mijn-azure` in het Code-tabblad en typ **"verder met de
-reis"**. Je profiel en vinkjes zijn meegekomen.
+**Je werk naar `main`.** Je werkt op `mijn-reis`. Wil je iets op `main` hebben (bijvoorbeeld
+aan het eind, of voor het uitrollen in de route dashboard): open op GitHub een pull request
+van `mijn-reis` naar `main`. De workflow `veiligheid` controleert hem; is hij groen, merge je
+hem zelf.
 
-**De regels bijwerken.** Komen er in SafeCoding nieuwe regels of skills bij:
+**De gids bijwerken.** Komen er in de gids van je MSP nieuwe regels of skills bij, dan haal
+je die zo op. Alleen de bestanden van de guardrails en de reis worden vervangen; je eigen
+werk en `voortgang.md` blijven staan. Typ het zelf (Claude mag de guardrails niet
+aanpassen):
 
 ```powershell
-cd SafeCoding; git pull
-./scripts/nieuw-project.ps1 -Doel ..\mijn-azure -Bijwerken
+git remote add gids https://github.com/JOUW-MSP/SafeCoding.git   # eenmalig; je begeleider geeft de link
+git fetch gids
+git switch -c gids-bijwerken
+git checkout gids/main -- CLAUDE.md .claude .guardrails .githooks .github/workflows .github/reis .gitattributes
+git commit -m "Gids bijgewerkt"
+git push -u origin gids-bijwerken
 ```
 
-`-Bijwerken` vervangt alleen de beheerde bestanden (`CLAUDE.md`, `.claude/`, `.guardrails/`,
-`.githooks/`, de workflow). Je eigen bestanden blijven staan.
+Open daarna een pull request en merge hem als `veiligheid` groen is. Daarna terug naar je
+eigen branch, met de nieuwe versie erin: `git switch mijn-reis` en `git pull origin main`.
 
 Verder: [02-werkwijze.md](02-werkwijze.md).

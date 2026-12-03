@@ -11,7 +11,7 @@ Azure Policy) dwingen de regels af. Alles is Nederlandstalig.
 
 | Stap | Wat | Waar |
 |---|---|---|
-| 1 | Een eigen kopie van de repo | GitHub, en daarna op je laptop |
+| 1 | Een eigen kopie van de repo, als template | GitHub, en daarna op je laptop |
 | 2 | Een dev-tenant met policies en budget | Azure |
 | 3 | Je tenantnaam invullen met één script | Terminal, in de map van de repo |
 | 4 | (optioneel) De koppeling met je PSA | `CLAUDE.md` |
@@ -30,12 +30,25 @@ Gebruik je SafeCoding in je bedrijf, dan heb je een commerciële licentie nodig;
 ## 1. Een eigen kopie
 
 Je collega's gebruiken straks **jullie eigen kopie**, niet deze repo. Zo bepaal jij wat er
-in de gids en de guardrails verandert.
+in de gids en de guardrails verandert. Elke collega maakt daar weer een eigen kopie van,
+en daarin houdt **Cai**, de reisbot, de voortgang bij in een issue (zoals de oefeningen
+van GitHub Skills, maar dan op de laptop met Claude in plaats van in een codespace).
 
-1. **Op GitHub:** klik rechtsboven op **Fork** en kies de organisatie van je MSP (of maak
-   een nieuwe, privé repo en zet deze inhoud erin). Hieronder heet die organisatie
-   `VelzArt`; gebruik je eigen naam.
-2. **Op je laptop**, in een terminal (Windows: <kbd>⊞ Win</kbd>, typ `Terminal`,
+1. **Op GitHub:** klik rechtsboven op **Use this template → Create a new repository**.
+   Kies als owner de organisatie van je MSP, noem hem `SafeCoding` en kies **Private**.
+   Hieronder heet die organisatie `VelzArt`; gebruik je eigen naam. (Geen fork: een fork
+   van een openbare repo kan niet private.)
+2. **Maak er een template van:** in jullie kopie **Settings → General → Template
+   repository** aanvinken. Daarmee krijgt hij de knop **Use this template**, en de
+   workflow `reis` draait er zelf niet (Cai opent alleen issues in de kopieën van je
+   collega's).
+3. **Organisatie-instellingen** (Settings van de organisatie):
+   - **Actions:** toegestaan voor private repo's, met de acties `actions/checkout` en
+     `actions/setup-node` (meer gebruikt de gids niet).
+   - **Repository creation:** collega's mogen private repo's maken. Laat ze hun kopie in
+     de organisatie maken, niet in hun eigen account: dan zie jij als owner al hun issues
+     (en kun je ze volgen met **Watch**).
+4. **Op je laptop**, in een terminal (Windows: <kbd>⊞ Win</kbd>, typ `Terminal`,
    <kbd>Enter</kbd>):
 
    ```powershell
@@ -108,8 +121,10 @@ de naam van jouw dev-tenant neer, zodat elk commando kant-en-klaar te plakken is
    Open daarna op GitHub de pull request en merge hem. De controles in GitHub moeten groen
    zijn.
 
-Vanaf nu clonen je collega's **jullie kopie** (`https://github.com/VelzArt/SafeCoding.git`)
-en volgen ze de README.
+Vanaf nu maken je collega's met **Start je reis** (Use this template) een eigen kopie van
+**jullie** gids (`https://github.com/VelzArt/SafeCoding`) en volgen ze de README. Wat je
+later in jullie gids verandert, halen zij op zoals in `docs/01-start-hier.md`, "De gids
+bijwerken".
 
 ## 4. Optioneel: de koppeling met je PSA
 
@@ -150,6 +165,13 @@ request of de guardrails er staan en slagen, scant op geheimen en draait de test
 `uitrollen` (alleen voor de route dashboard) doet niets tot je de variabele `UITROLLEN` en
 de Azure-gegevens (OIDC) instelt; zie de commentaarregels in de workflow.
 
+De workflow [`reis`](../.github/workflows/reis.yml) is **Cai**, de reisbot. In een kopie
+van een collega opent hij bij de eerste push het issue "Jouw SafeCoding-reis" en zet hij
+na elke push de uitkomst en de volgende stap erin. Hij leest alleen de code en schrijft
+alleen in issues, met het tijdelijke token van de workflow. De kaarten staan in
+[`.github/reis/stappen.md`](../.github/reis/stappen.md); pas je de route aan, pas die dan
+ook aan.
+
 ## 6. De eindtoets publiceren
 
 Aan het eind van de route doen je collega's een eindtoets: een spel in acht levels, met drie
@@ -177,5 +199,10 @@ In de terminal, in de map `SafeCoding`:
 node .guardrails/controleer.mjs
 ```
 
-Dat moet eindigen met "De guardrails staan." Daarna: open de map in Claude Code of het
-Code-tabblad van Claude Desktop en zeg **hallo**. Krijg je de kennismaking, dan staat alles.
+Dat moet eindigen met "De guardrails staan."
+
+Daarna als collega: klik in jullie gids op **Use this template**, maak een test-kopie
+(private, in de organisatie) en kijk of Cai binnen een minuut het issue **Jouw
+SafeCoding-reis** opent met stap 0. Clone de test-kopie, open de map in Claude Code of het
+Code-tabblad van Claude Desktop en zeg **hallo**. Krijg je de kennismaking, dan staat
+alles. Gooi de test-kopie daarna weg.
