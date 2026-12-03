@@ -128,7 +128,7 @@ test("wie is wie: LEERLING gaat voor wie pushte; onzin telt niet", async () => {
   assert.deepEqual(wieIsWie({ LEERLING: "x; echo", GITHUB_ACTOR: "sam", BEGELEIDER: "@@" }), { leerling: "sam", begeleider: "" });
   const w = welkom(KAARTEN, { ...vars, begeleider: "@erik-b" }, "https://github.com/x/y/issues/1#issuecomment-9");
   assert.match(w, /<!-- reis:welkom=sam -->/);
-  assert.match(w, /Hoi @sam! @erik-b heeft je SafeCoding-reis klaargezet/);
+  assert.match(w, /Hoi @sam! @erik-b heeft de cursus SafeCoding voor je klaargezet/);
   assert.match(w, /issuecomment-9/);
 });
 
@@ -140,4 +140,18 @@ test("de slotkaart noemt de begeleider en de eindtoets", () => {
 
 test("eindtoetslink ook uit de skill reis", () => {
   assert.equal(eindtoetsLink("link naar de **eindtoets**: https://claude.ai/artifact/UAF1"), "https://claude.ai/artifact/UAF1");
+});
+
+test("de eerste mail (het issue) begint meteen met Start hier, in gewone taal", async () => {
+  const { introTekst } = await import("./bot.mjs");
+  const t = introTekst(KAARTEN, { ...vars, begeleider: "@erik-b", wie: "@erik-b heeft de cursus SafeCoding voor je klaargezet." });
+  assert.match(t, /^# Welkom bij SafeCoding, @sam/);
+  assert.match(t, /@erik-b heeft de cursus SafeCoding voor je klaargezet/);
+  assert.match(t, /## Start hier/);
+  assert.ok(t.includes("git clone https://github.com/msp/safecoding-sam.git; cd safecoding-sam; node scripts/starten.mjs"));
+  assert.match(t, /<!-- reis:kaart=0 -->/);
+  assert.doesNotMatch(t, /codespace|\{\{/i);
+  // stap 0 staat in het issue zelf, dus niet nog eens als reactie
+  const merken = merktekens([{ id: null, body: t }]);
+  assert.deepEqual(plan({ voortgang: VOORTGANG, merken, kaarten: KAARTEN, repo: repoMet(VOORTGANG), vars }), []);
 });
