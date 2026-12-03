@@ -184,3 +184,5 @@ geheims in het script of de log, en zou je dit bij een klant durven draaien (ski
 2. Opruimen wat weg kan: eerst `az resource list`, dan verwijderen wat je zelf maakte.
 3. In vijf minuten aan een collega uitleggen wat je bouwde, waarom het veilig is, en wat
    het je oplevert.
+4. Na de checkvragen: de **eindtoets** (skill `reis`, "De eindtoets"). Daarmee sluit je de
+   reis af.
