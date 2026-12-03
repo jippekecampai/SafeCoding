@@ -16,7 +16,7 @@ uitleg: neem er de tijd voor.
 > Gebruik je de gids in je bedrijf, bijvoorbeeld met je collega's of voor klanten, dan heb
 > je een commerciële licentie nodig. Zie [Licentie](#licentie).
 
-## 🚀 Start je reis
+## Start je reis
 
 Je maakt een **eigen kopie** van de gids. Daarin opent **Cai**, de reisbot, het issue
 **Jouw SafeCoding-reis** met de eerste stap. Je werkt op je eigen laptop met Claude, zonder
@@ -39,10 +39,10 @@ klaar. Je begeleider volgt het issue mee.
 
 | Wie | Wat |
 |---|---|
-| 🧑‍💻 Jij | Doet het werk zelf, op je laptop |
-| 🧠 Claude | Legt uit, kijkt mee, stelt de checkvragen en zet het vinkje in `voortgang.md` |
-| 🤖 Cai | Kijkt mee vanaf GitHub: na elke push controleert hij je stap en zet hij de volgende klaar |
-| 👀 Je begeleider | Volgt je issue |
+| Jij | Doet het werk zelf, op je laptop |
+| Claude | Legt uit, kijkt mee, stelt de checkvragen en zet het vinkje in `voortgang.md` |
+| Cai | Kijkt mee vanaf GitHub: na elke push controleert hij je stap en zet hij de volgende klaar |
+| Je begeleider | Volgt je issue |
 
 Hieronder staat alles nog een keer om na te lezen.
 

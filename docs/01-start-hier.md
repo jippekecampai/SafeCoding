@@ -17,7 +17,7 @@ safecoding-sam/        ← jouw kopie van de gids (private, op GitHub en op je l
 
 ## Zo begin je
 
-1. Maak je kopie met de knop **Start je reis** in de [README](../README.md#-start-je-reis)
+1. Maak je kopie met de knop **Start je reis** in de [README](../README.md#start-je-reis)
    (private).
 2. Open in je kopie **Issues → Jouw SafeCoding-reis**. Cai zet daar stap 0 klaar:
    installeren, je kopie clonen, de git-hooks aan, en een branch `mijn-reis`.
@@ -55,10 +55,10 @@ git push
 
 De workflow **reis** start dan, en Cai reageert in je issue:
 
-- ✅ alles in orde: een tabel met wat hij controleerde, en de kaart voor de volgende stap;
-- ❌ iets klopt nog niet: wat, en hoe je het oplost. Los het op en push opnieuw; Cai werkt
+- alles in orde: een tabel met wat hij controleerde, en de kaart voor de volgende stap;
+- iets klopt nog niet: wat, en hoe je het oplost. Los het op en push opnieuw; Cai werkt
   dezelfde reactie bij;
-- ⚠️ een tip, geen blokkade.
+- een waarschuwing (⚠️) is een tip, geen blokkade.
 
 Cai controleert wat op GitHub te zien is: de guardrails staan er, er staat geen `.env` of
 sleutel in Git, je profiel is ingevuld, en wat een hoofdstuk oplevert (zoals `main.bicep`

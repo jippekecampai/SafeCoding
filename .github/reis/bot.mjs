@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 export const LABEL = "safecoding-reis";
 export const TITEL = "Jouw SafeCoding-reis";
 const HIER = dirname(fileURLToPath(import.meta.url));
-const CAI = "🤖";
+
 
 // Bestanden die er altijd moeten zijn (zelfde lijst als de workflow veiligheid).
 export const GUARDRAILS = [
@@ -143,10 +143,10 @@ export function plan({ voortgang, merken, kaarten, repo, vars }) {
     const lijst = controles(h.id, repo);
     const oud = merken.get(`check=${h.id}`);
     if (geslaagd(lijst)) {
-      const body = `${merk("klaar", h.id)}\n### ${CAI} ${h.id === "0" ? "Hoofdstuk 0" : `Hoofdstuk ${h.id}`} gecontroleerd: ${h.titel}\n\n${tabel(lijst)}\n\n🎉 Goed gedaan, @${vars.login}!`;
+      const body = `${merk("klaar", h.id)}\n### ${h.id === "0" ? "Hoofdstuk 0" : `Hoofdstuk ${h.id}`} gecontroleerd: ${h.titel}\n\n${tabel(lijst)}\n\nGoed gedaan, @${vars.login}!`;
       acties.push(oud ? { doe: "bijwerken", id: oud, body } : { doe: "nieuw", body });
     } else {
-      const body = `${merk("check", h.id)}\n### ${CAI} Hoofdstuk ${h.id} nog niet helemaal: ${h.titel}\n\n${tabel(lijst)}\n\nLos het op, commit en push opnieuw: ik controleer het zo vaak als nodig.`;
+      const body = `${merk("check", h.id)}\n### Hoofdstuk ${h.id} nog niet helemaal: ${h.titel}\n\n${tabel(lijst)}\n\nLos het op, commit en push opnieuw: ik controleer het zo vaak als nodig.`;
       acties.push(oud ? { doe: "bijwerken", id: oud, body } : { doe: "nieuw", body });
       return acties;
     }
@@ -165,7 +165,7 @@ export function plan({ voortgang, merken, kaarten, repo, vars }) {
 }
 
 export const VOET = `---
-> **Zo werk je deze stap af:** open je repo in Claude en zeg **verder met de reis**. Claude legt uit, jij doet het, en Claude stelt de checkvragen. Is het hoofdstuk af, dan zet Claude het vinkje in \`voortgang.md\`. Commit en push dat op je branch: ik controleer het en zet hier de volgende stap neer. 🧐`;
+> **Zo werk je deze stap af:** open je repo in Claude en zeg **verder met de reis**. Claude legt uit, jij doet het, en Claude stelt de checkvragen. Is het hoofdstuk af, dan zet Claude het vinkje in \`voortgang.md\`. Commit en push dat op je branch: ik controleer het en zet hier de volgende stap neer.`;
 
 // ---------- GitHub ----------
 

@@ -7,9 +7,9 @@ Houd ze kort: de echte uitleg geeft Claude (skill reis). Dit bestand hoort bij d
 -->
 
 <!-- kaart: intro -->
-# 🤖 Jouw SafeCoding-reis
+# Jouw SafeCoding-reis
 
-Hoi @{{login}}! Ik ben **Cai**, je reisbot. Welkom bij SafeCoding: veilig bouwen met AI. 💚
+Hoi @{{login}}! Ik ben **Cai**, je reisbot. Welkom bij SafeCoding: veilig bouwen met AI.
 
 Je leert werken met Claude als programmeermaat, in een eigen resourcegroep in Azure, en je
 leert waarom elke guardrail er staat. Aan het eind maak je één klus uit je eigen werk
@@ -19,10 +19,10 @@ sneller, met een script dat je zelf snapt.
 
 | Wie | Wat |
 |---|---|
-| 🧑‍💻 Jij | Doet het werk zelf, op je eigen laptop |
-| 🧠 Claude | Legt uit, kijkt mee, stelt de checkvragen en zet het vinkje in `voortgang.md` |
-| 🤖 Ik (Cai) | Kijk mee vanaf GitHub: bij elke push controleer ik je stap en zet ik de volgende hieronder |
-| 👀 Je begeleider | Volgt dit issue en ziet waar je bent |
+| Jij | Doet het werk zelf, op je eigen laptop |
+| Claude | Legt uit, kijkt mee, stelt de checkvragen en zet het vinkje in `voortgang.md` |
+| Ik (Cai) | Kijk mee vanaf GitHub: bij elke push controleer ik je stap en zet ik de volgende hieronder |
+| Je begeleider | Volgt dit issue en ziet waar je bent |
 
 Je werkt in je eigen kopie van de gids, deze repo: **{{repo}}**. Geen codespace nodig:
 alles draait op je laptop.
@@ -32,11 +32,11 @@ Neem er de tijd voor. Je kunt altijd stoppen en later verdergaan: je voortgang s
 
 <!-- kaart: voet -->
 ---
-> 💬 **Zo werk je deze stap af:** open je repo in Claude en zeg **hallo** (de eerste keer)
+> **Zo werk je deze stap af:** open je repo in Claude en zeg **hallo** (de eerste keer)
 > of **verder met de reis**.
 > Claude legt uit, jij doet het, en Claude stelt de checkvragen. Is het hoofdstuk af, dan
 > zet Claude het vinkje in `voortgang.md`. Commit en push dat op je branch: ik controleer
-> het en zet hier de volgende stap neer. 🧐
+> het en zet hier de volgende stap neer.
 
 <!-- kaart: 0 -->
 ## Stap 0: Installeren en kennismaken
@@ -44,7 +44,7 @@ Neem er de tijd voor. Je kunt altijd stoppen en later verdergaan: je voortgang s
 Eerst zet je alles klaar op je laptop. Daarna maakt Claude kennis: wie je bent, wat je al
 kunt en met welk gereedschap je werkt. Dat komt in `voortgang.md`, het geheugen van de gids.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. **Installeren**, eenmalig. Open een terminal (<kbd>⊞ Win</kbd>, typ `Terminal`, <kbd>Enter</kbd>):
 
@@ -70,7 +70,7 @@ kunt en met welk gereedschap je werkt. Dat komt in `voortgang.md`, het geheugen 
 
 4. Open de map in Claude Desktop (tabblad **Code**) of in Claude Code, en zeg **hallo**.
 
-### ✅ Klaar als
+### Klaar als
 
 Je profiel en je route staan in `voortgang.md` en hoofdstuk 0 is afgevinkt. Push het:
 
@@ -81,7 +81,7 @@ git push -u origin mijn-reis
 ```
 
 <details>
-<summary>Hulp nodig? 🤷</summary><br/>
+<summary>Hulp nodig?</summary><br/>
 
 - `git` of `node` onbekend? Sluit de terminal en open een nieuwe na het installeren.
 - Claude reageert niet met een kennismaking? Controleer dat je de map van **je kopie** opende,
@@ -96,17 +96,17 @@ git push -u origin mijn-reis
 Je leert wat een taalmodel is, waarom het fouten maakt, en hoe je samenwerkt met een AI
 die commando's uitvoert: wat hij mag, wat hij eerst vraagt en wat de guardrails tegenhouden.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. Zeg tegen Claude: **verder met de reis**.
 2. Volg de uitleg, doe de oefening en beantwoord de checkvragen in je eigen woorden.
 
-### ✅ Klaar als
+### Klaar als
 
 Je de checkvragen goed beantwoordde en Claude hoofdstuk 1 afvinkte. Commit en push `voortgang.md`.
 
 <details>
-<summary>Hulp nodig? 🤷</summary><br/>
+<summary>Hulp nodig?</summary><br/>
 
 - Iets niet helder? Vraag het gewoon: "leg dat nog eens anders uit".
 - Wil je een hoofdstuk opnieuw: "doe hoofdstuk 1 nog een keer".
@@ -119,19 +119,19 @@ Je de checkvragen goed beantwoordde en Claude hoofdstuk 1 afvinkte. Commit en pu
 Je accounts gaan op slot (MFA, liefst een passkey) en je leert waarom geheimen nooit in Git
 horen. Je test zelf de poort: de git-hook die een `.env` tegenhoudt.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. MFA aan op GitHub, je Microsoft-account en Claude.
 2. Controleer `gitleaks version` en `node .guardrails/controleer.mjs`.
 3. Probeer een `.env` te committen en kijk wat de hook doet.
 4. Op GitHub: **Settings → Code security**, Dependabot alerts en Secret scanning aan.
 
-### ✅ Klaar als
+### Klaar als
 
 De hook hield `.env` tegen, `controleer.mjs` geeft geen ✗ en de checkvragen zijn goed.
 
 <details>
-<summary>Hulp nodig? 🤷</summary><br/>
+<summary>Hulp nodig?</summary><br/>
 
 - Ik meld een `.env` in Git? Haal hem eruit (`git rm --cached .env`) en vervang wat erin stond: het is gelekt.
 - `PUSH GEBLOKKEERD` op `main`? Goed zo: werk op je branch `mijn-reis`.
@@ -144,19 +144,19 @@ De hook hield `.env` tegen, `controleer.mjs` geeft geen ✗ en de checkvragen zi
 Een eigen resourcegroep in de dev-tenant, met guardrails die jou beschermen als je je
 vergist: policies, een workspace voor logs en een budget.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. Inloggen in de dev-tenant (`az login`) en controleren dat je in de goede tenant zit.
 2. Een resourcegroep in een EU-regio, met tags.
 3. Policies op je groep, het eerste commando plak je zelf. Probeer daarna iets in `eastus`.
 4. Een Log Analytics-workspace en een budget met meldingen.
 
-### ✅ Klaar als
+### Klaar als
 
 Je groep, policies, workspace en budget staan, en je de weigering kunt uitleggen.
 
 <details>
-<summary>Hulp nodig? 🤷</summary><br/>
+<summary>Hulp nodig?</summary><br/>
 
 - Inloggen opent geen venster? `az config set core.enable_broker_on_windows=false` en opnieuw.
 - Verkeerde tenant? Niet verder: opnieuw inloggen in de dev-tenant.
@@ -169,13 +169,13 @@ Je groep, policies, workspace en budget staan, en je de weigering kunt uitleggen
 Je leest wie er rechten heeft op je groep en waar die vandaan komen, en je geeft een
 managed identity precies één rol: least privilege.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. `az role assignment list` op je groep, met de overgeërfde rechten.
 2. Een managed identity met één datarol op één resource.
 3. Gedelegeerde versus application-rechten op Microsoft Graph.
 
-### ✅ Klaar als
+### Klaar als
 
 De identity staat er met één rol, en je kunt uitleggen waarom een app nooit `Owner` krijgt.
 
@@ -185,14 +185,14 @@ De identity staat er met één rol, en je kunt uitleggen waarom een app nooit `O
 Een VNet met NSG's, een poort veilig openzetten zoals bij een klantverzoek, peering en een
 interne load balancer. En daarna alles weer netjes weg.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. VNet met twee subnetten, elk met een NSG.
 2. Een poortregel als Bicep: eerst `what-if`, Claude reviewt, dan uitrollen en weer weghalen.
 3. Peering met een hub en een interne load balancer met health probe.
 4. Opruimen: peering, load balancer en publieke IP's weg.
 
-### ✅ Klaar als
+### Klaar als
 
 De oefeningen zijn gedaan, opgeruimd, en je kunt uitleggen waarom 3389 en 22 nooit open naar internet gaan.
 
@@ -202,13 +202,13 @@ De oefeningen zijn gedaan, opgeruimd, en je kunt uitleggen waarom 3389 en 22 noo
 Een Key Vault en een storage account die standaard dicht zijn. Je managed identity uit A2
 mag precies één geheim lezen.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. Key Vault met RBAC, purge protection en publiek dicht, met één geheim.
 2. Storage zonder shared key en zonder publieke blobs.
 3. Controleren met de `show`-commando's.
 
-### ✅ Klaar als
+### Klaar als
 
 Beide staan dicht en je identity leest alleen dat ene geheim.
 
@@ -218,13 +218,13 @@ Beide staan dicht en je identity leest alleen dat ene geheim.
 Je stuurt de auditlogs naar je workspace, zoekt met KQL wie het geheim las, en zet een
 melding op een wijziging die je wilt zien.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. Diagnostic settings op je Key Vault en storage.
 2. Een KQL-query: wie las het geheim, en wanneer?
 3. Een melding op een roltoewijzing of een NSG-wijziging.
 
-### ✅ Klaar als
+### Klaar als
 
 De query geeft antwoord en de melding staat.
 
@@ -234,13 +234,13 @@ De query geeft antwoord en de melding staat.
 Wat je met de hand maakte, leg je vast als code in één `main.bicep`, en je leert een
 `what-if` lezen voordat je "ja" zegt.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. Zet A1 tot A5 in `main.bicep`, met veilige standaarden.
 2. `what-if` tegen je bestaande groep: zie je "geen wijzigingen"?
 3. Probeer een Azure Verified Module voor één resource.
 
-### ✅ Klaar als
+### Klaar als
 
 `main.bicep` staat in je repo (ik controleer het) en je kunt een `what-if` lezen.
 
@@ -250,13 +250,13 @@ Wat je met de hand maakte, leg je vast als code in één `main.bicep`, en je lee
 Nu wordt het van jou: één klus die je vaak doet, sneller en met minder fouten, met een
 script dat altijd eerst een dry run doet. Claude kiest er met je één die past bij je werk.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. Kies samen met Claude een klus uit je tickets en projecten.
 2. Bouw het script met een dry run, foutafhandeling en een log zonder geheimen.
 3. Test het in de dev-tenant met `oefen-`objecten.
 
-### ✅ Klaar als
+### Klaar als
 
 De dry run werkt, het script vangt fouten af, en je zou het bij een klant durven draaien.
 
@@ -266,14 +266,14 @@ De dry run werkt, het script vangt fouten af, en je zou het bij een klant durven
 De laatste stap: controleren, opruimen wat weg kan, en in vijf minuten uitleggen wat je
 bouwde. Daarna de eindtoets.
 
-### ⌨️ Wat je doet
+### Wat je doet
 
 1. De controle op je hele resourcegroep.
 2. Opruimen: eerst `az resource list`, dan weg wat je zelf maakte.
 3. Uitleggen aan een collega: wat, waarom veilig, en wat het je oplevert.
 4. De **eindtoets**: Claude geeft je de link.
 
-### ✅ Klaar als
+### Klaar als
 
 Alles is gecontroleerd en opgeruimd, en de eindtoets is gedaan.
 
@@ -283,7 +283,7 @@ Alles is gecontroleerd en opgeruimd, en de eindtoets is gedaan.
 Voordat je bouwt: wat ga je precies maken, voor wie en waarom? Claude stelt de lastige
 vragen; de antwoorden komen in `besluiten.md`.
 
-### ✅ Klaar als
+### Klaar als
 
 `besluiten.md` is ingevuld en je kunt elk besluit uitleggen.
 
@@ -292,7 +292,7 @@ vragen; de antwoorden komen in `besluiten.md`.
 
 Je classificeert je data, leert wat de AVG van je vraagt, en maakt nepdata om mee te bouwen.
 
-### ✅ Klaar als
+### Klaar als
 
 Het data-register is ingevuld en je nepdata-script werkt.
 
@@ -301,7 +301,7 @@ Het data-register is ingevuld en je nepdata-script werkt.
 
 Eerst een test die faalt, dan de code die hem groen maakt. Zo weet je dat je code doet wat je bedoelt.
 
-### ✅ Klaar als
+### Klaar als
 
 Minstens drie tests zijn groen en gepusht (ik controleer of er tests staan).
 
@@ -310,7 +310,7 @@ Minstens drie tests zijn groen en gepusht (ik controleer of er tests staan).
 
 Een API die alleen geeft wat nodig is, met de klassieke fouten die je leert voorkomen.
 
-### ✅ Klaar als
+### Klaar als
 
 Een endpoint met tests voor 200 en 401, en je zelfcontrole is schoon.
 
@@ -319,7 +319,7 @@ Een endpoint met tests voor 200 en 401, en je zelfcontrole is schoon.
 
 De opbouw van Azure, wat er in je playground staat en wat de policies tegenhouden.
 
-### ✅ Klaar als
+### Klaar als
 
 Je kunt je playground uitleggen en hebt een policy-weigering gelezen.
 
@@ -328,7 +328,7 @@ Je kunt je playground uitleggen en hebt een policy-weigering gelezen.
 
 Entra ID, RBAC en managed identity: wie mag wat in je app, en hoe lees je dat terug.
 
-### ✅ Klaar als
+### Klaar als
 
 De roltabel en app-rollen staan in `besluiten.md` en de rol-tests zijn groen.
 
@@ -337,7 +337,7 @@ De roltabel en app-rollen staan in `besluiten.md` en de rol-tests zijn groen.
 
 Een model aanroepen zonder sleutel, met foutafhandeling en een test.
 
-### ✅ Klaar als
+### Klaar als
 
 De aanroep werkt zonder sleutel en de foutafhandeling heeft een test.
 
@@ -346,7 +346,7 @@ De aanroep werkt zonder sleutel en de foutafhandeling heeft een test.
 
 Een AI-functie waarbij jouw code de regie houdt en het model alleen krijgt wat nodig is.
 
-### ✅ Klaar als
+### Klaar als
 
 De AI-functie heeft groene tests, ook een injectie-test.
 
@@ -355,7 +355,7 @@ De AI-functie heeft groene tests, ook een injectie-test.
 
 Meten of je AI-functie met het echte model goed en veilig antwoordt.
 
-### ✅ Klaar als
+### Klaar als
 
 Het eval-rapport haalt alle drempels, of de uitzondering staat uitgelegd in `besluiten.md`.
 
@@ -364,7 +364,7 @@ Het eval-rapport haalt alle drempels, of de uitzondering staat uitgelegd in `bes
 
 Laten zien wie wat besloot, waarom, en dat je AI-gebruik klopt.
 
-### ✅ Klaar als
+### Klaar als
 
 Het AI-register is ingevuld.
 
@@ -373,7 +373,7 @@ Het AI-register is ingevuld.
 
 Je dashboard als Container App in Azure, alleen bereikbaar na inloggen.
 
-### ✅ Klaar als
+### Klaar als
 
 De app draait, de controle zonder login slaagt en de checklist is doorlopen.
 
@@ -382,7 +382,7 @@ De app draait, de controle zonder login slaagt en de checklist is doorlopen.
 
 Zien wat je app doet, zonder persoonsgegevens in je logs, met een melding als het misgaat.
 
-### ✅ Klaar als
+### Klaar als
 
 Telemetrie is zichtbaar, de logcheck is schoon en de melding staat.
 
@@ -391,12 +391,12 @@ Telemetrie is zichtbaar, de logcheck is schoon en de melding staat.
 
 Zelfstandig opleveren, je omgeving onderhouden en opruimen. Daarna de eindtoets.
 
-### ✅ Klaar als
+### Klaar als
 
 Je pull request is gemerged, de controle is gedaan, je presentatie is gegeven en de eindtoets is gedaan.
 
 <!-- kaart: einde -->
-## 🎉 Je reis is klaar, @{{login}}!
+## Je reis is klaar, @{{login}}!
 
 Elke stap is gedaan en gecontroleerd. Je hebt veilig gebouwd in Azure, met een AI als maat,
 en je weet waarom elke guardrail er staat.
@@ -404,6 +404,6 @@ en je weet waarom elke guardrail er staat.
 **Nog één ding:** de eindtoets, als je die nog niet deed: {{eindtoets}}
 
 Wat nu? Je repo is van jou. Bouw verder, en begin voor iets nieuws een nieuw gesprek met
-Claude. De guardrails blijven gewoon aan staan. 💚
+Claude. De guardrails blijven gewoon aan staan.
 
 Ik sluit dit issue. Bedankt voor de reis!
