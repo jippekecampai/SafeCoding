@@ -31,6 +31,7 @@ export const BESCHERMD = [
   /(^|[\/\\])\.claude[\/\\](hooks|skills|agents|commands)([\/\\]|$)/i,
   /(^|[\/\\])\.mcp\.json$/i,
   /(^|[\/\\])\.github[\/\\]workflows([\/\\]|$)/i,
+  /(^|[\/\\])\.github[\/\\]reis([\/\\]|$)/i,
   /(^|[\/\\])\.github[\/\\]dependabot\.ya?ml$/i,
   /(^|[\/\\])\.gitattributes$/i,
   /(^|[\/\\])\.gitleaks(ignore|\.toml)$/i,

@@ -8,7 +8,7 @@ deze route gaat verder bij hoofdstuk 3. Kiest de leerling deze route, zet dan de
 ```
 - [ ] 0. Kennismaking
 - [ ] 1. Werken met een AI-programmeermaat
-- [ ] 2. Je eigen repo, veilig opgezet
+- [ ] 2. Je repo en accounts, veilig opgezet
 - [ ] 3. Je idee grillen
 - [ ] 4. Data-governance: welke data mag je gebruiken
 - [ ] 5. Plan en test eerst

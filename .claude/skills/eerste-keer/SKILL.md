@@ -11,8 +11,8 @@ gewoon toe.
 
 ## Hoe je dat bepaalt
 
-1. Draai aan het begin van elke sessie `node .guardrails/controleer.mjs` (in de gids-repo
-   SafeCoding en in zijn eigen repo). Staat er een ✗, meld het dan eerst en help het
+1. Draai aan het begin van elke sessie `node .guardrails/controleer.mjs` (in zijn kopie
+   van de gids). Staat er een ✗, meld het dan eerst en help het
    oplossen; pas daarna verder. Een `!` is een waarschuwing, geen blokkade.
    Lees daarna `voortgang.md`, ook het profiel: daarop stem je de begeleiding af.
 2. Bij elke taak: bij welk hoofdstuk van zijn route hoort dit? Route azure: rechten → A2,
@@ -24,8 +24,7 @@ gewoon toe.
    voor dat hoofdstuk. Komt hij met een taak die ver vooruit loopt (een NSG openzetten
    terwijl A1 nog open is), zeg dan welk hoofdstuk eerst moet en waarom.
 4. **Hoofdstuk af (`- [x]`)?** Normale modus.
-5. Geen `voortgang.md`? Maak het aan vanuit `starter/voortgang.md` (of de lijst in
-   skill `reis`) en begin bij hoofdstuk 0: kennismaken,
+5. Geen `voortgang.md`? Maak het aan met de lijst in skill `reis` en begin bij hoofdstuk 0: kennismaken,
    `node .guardrails/gereedschap.mjs` en samen het profiel invullen. Een leeg profiel? Ook
    eerst hoofdstuk 0.
 

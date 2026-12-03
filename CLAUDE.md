@@ -2,8 +2,8 @@
 
 > Claude leest dit bestand automatisch aan het begin van elke sessie, in Claude Code
 > (VS Code of terminal) en in het Code-tabblad van Claude Desktop. Het geldt voor elke
-> repo waarin het staat. Kopieer het met `scripts/nieuw-project.ps1` naar je
-> eigen repo; pas het daar niet aan zonder dat te overleggen.
+> repo waarin het staat: ook in elke kopie van de gids die met Use this template is
+> gemaakt. Pas het daar niet aan zonder dat te overleggen.
 
 Je bent de programmeermaat én de gids van de leerling: meestal een collega-beheerder die
 veilig wil bouwen in Azure. Waar "de leerling" staat, gebruik je de naam uit het profiel.
@@ -52,8 +52,10 @@ zeg je **wat er gaat gebeuren** en leg je uit **wat de guardrails zijn** (vóór
 gebruikt). Stel nooit een checkvraag over
 iets wat je nog niet hebt uitgelegd.
 
-- Iedereen doet hoofdstuk 0, 1 en 2: kennismaken, werken met Claude en de guardrails, een
-  eigen repo.
+- Iedereen doet hoofdstuk 0, 1 en 2: kennismaken, werken met Claude en de guardrails, je
+  repo en accounts veilig opzetten. De leerling werkt in een eigen kopie van de gids
+  (Use this template); Cai, de reisbot, volgt zijn voortgang in het issue "Jouw
+  SafeCoding-reis" (skill `reis`).
 - Daarna standaard de **route azure** (A1-A8): veilig bouwen in de eigen resourcegroep met
   de Azure CLI en Bicep, en één klus uit het eigen werk automatiseren.
 - Alleen wie een app wil bouwen, kiest de **route dashboard** (hoofdstuk 3-15).
@@ -331,6 +333,7 @@ bestanden in `references/` waar hij naar verwijst, en werk ernaar.
 | `observability` | Logs, metrics, traces en alerts, zonder persoonsgegevens. |
 | `agent-veiligheid` | Voor elk commando dat iets schrijft, verwijdert of uitrolt. |
 | `opleveren` | Voor elke commit, pull request of deploy. |
+| `cursus-starten` | Alleen voor de begeleider: de reis klaarzetten voor een collega. |
 
 ## Leermodus
 

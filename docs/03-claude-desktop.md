@@ -16,7 +16,7 @@ leggen of te bespreken.
 ## Het Code-tabblad
 
 1. Open Claude Desktop → **Code**.
-2. Kies een **lokale** sessie en open je map (`SafeCoding`, later je eigen repo, bijvoorbeeld `mijn-azure`). Geen
+2. Kies een **lokale** sessie en open de map van je kopie van de gids (bijvoorbeeld `safecoding-sam`). Geen
    cloudsessie: daar gelden de regels van je map niet volledig.
 3. Typ: **hallo** (de eerste keer) of **"verder met de reis"**.
 

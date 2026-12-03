@@ -100,7 +100,7 @@ Zie skill `foundry-veilig`. Kort:
   als het echt nodig is, en kies bekende, onderhouden packages.
 - Commit het lockfile (`package-lock.json`, `pnpm-lock.yaml`, `poetry.lock`).
 - `npm audit --omit=dev` of `pip-audit`: geen hoge of kritieke kwetsbaarheden.
-- Dependabot staat aan in de starter; bekijk en merge de updates.
+- Dependabot staat aan in je repo (`.github/dependabot.yml`); bekijk en merge de updates.
 - **Pas op met packages die de AI voorstelt.** Een AI verzint soms een packagenaam die
   niet bestaat, en kwaadwillenden registreren zulke namen. Controleer op npmjs.com of
   pypi.org dat de package bestaat, veel downloads heeft en recent onderhouden is.

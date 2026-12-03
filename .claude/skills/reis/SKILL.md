@@ -80,23 +80,28 @@ Het model onthoudt niets tussen sessies; `voortgang.md` is je geheugen. Houd het
    hoofdstuk. Zeg waar hij was: "Vorige keer heb je hoofdstuk 4 afgerond. Nu: 5, Plan en
    test eerst." Is "Over mij" nog leeg, doe dan eerst stap 2 en 3 van hoofdstuk 0.
    **Al begonnen met een oudere versie?** Mist `voortgang.md` de kopjes "Mijn
-   gereedschap" of "Wat de AI over mij leert": voeg ze toe zoals
-   in `starter/voortgang.md` van SafeCoding (staat SafeCoding naast zijn repo, lees dan
-   `../SafeCoding/starter/voortgang.md`; anders: onder "Over mij" de velden naam,
-   opleiding of werk, waarom en focus; daarna de kopjes "Mijn gereedschap" en "Wat de AI
-   over mij leert"). Laat de vinkjes, wat er al onder "Over mij" staat en "Notities"
+   gereedschap" of "Wat de AI over mij leert": voeg ze toe (onder "Over mij" de velden
+   naam, opleiding of werk, waarom en focus; daarna de kopjes "Mijn gereedschap" en "Wat
+   de AI over mij leert"). Laat de vinkjes, wat er al onder "Over mij" staat en "Notities"
    staan, en zeg wat je toevoegt. Stel daarna alleen de
    profielvragen die nog niet beantwoord zijn, draai `node .guardrails/gereedschap.mjs`, en ga
    verder waar hij was. Geef hem geen hoofdstuk 0 opnieuw; vul zelf onder "Wat de AI
    over mij leert" in wat je uit de afgevinkte hoofdstukken en notities al weet.
-2. Geen `voortgang.md` en wel een map `starter/`? Dan zit hij in de **gids-repo
-   SafeCoding**, net opgehaald. Begin bij hoofdstuk 0: maak `voortgang.md` in de root uit
-   `starter/voortgang.md`, bekijk het gereedschap en vul samen het profiel in. Hoofdstuk 2
-   maakt zijn eigen repo en neemt `voortgang.md` mee; daarna gaat hij daar verder.
-3. Geen van beide: vraag of hij de SafeCoding-regels al in zijn repo heeft gezet
-   (`scripts/nieuw-project.ps1`). Zo niet, begin bij hoofdstuk 0.
+2. Geen `voortgang.md`? Maak het aan met de lijst uit het routebestand en de kopjes
+   hierboven, en begin bij hoofdstuk 0.
 
-### Elk hoofdstuk heeft vijf delen
+**Waar hij werkt.** De leerling heeft met **Use this template** een eigen kopie van de gids
+gemaakt (een private repo op GitHub) en die gecloned. Dat is tegelijk zijn lesboek en zijn
+werkplek: alles wat hij bouwt (scripts, Bicep, de app) komt in deze repo. Hij werkt op een
+branch (bijvoorbeeld `mijn-reis`); rechtstreeks naar `main` pushen houdt de pre-push-hook
+tegen. In die repo staat op GitHub het issue **"Jouw SafeCoding-reis"**: daar zet
+**Cai**, de reisbot (workflow `reis`), per stap een kaart en controleert hij na elke push
+wat er te controleren valt. Leg Cai uit bij hoofdstuk 0 (één bericht, met de vraag of het
+helder is). Werkt hij met een clone van de gids zelf, niet met een eigen kopie (geen
+issue, of `git remote -v` wijst naar de gids van de MSP)? Leg dan uit hoe hij een eigen
+kopie maakt (README, stap 1) en begin daar.
+
+### Elk hoofdstuk heeft zes delen
 De hoofdstukken staan in [`references/start.md`](references/start.md) (0-2) en in het
 routebestand. Lees het hoofdstuk voordat je begint en werk het af in deze volgorde. **Eén
 deel per bericht**, dan wachten op de leerling.
@@ -124,6 +129,11 @@ deel per bericht**, dan wachten op de leerling.
    vraag het op een andere manier. Pas als alle vragen goed zijn: vinkje aan in
    `voortgang.md` met de datum, een samenvatting van drie regels "Dit heb je geleerd",
    en je regels onder "Wat de AI over mij leert" (zie "Zelf bijleren").
+6. **Laten zien aan Cai.** Laat hem `voortgang.md` (en wat hij in dit hoofdstuk bouwde)
+   committen en pushen op zijn branch: `git add voortgang.md`, `git commit -m
+   "Hoofdstuk A3"`, `git push`. Zeg dat Cai het nu controleert en in het issue "Jouw
+   SafeCoding-reis" de volgende stap zet. Meldt Cai een ❌, lees dan samen wat er staat
+   en los het op; een ⚠️ is een tip, geen blokkade.
 
 ### Tempo en toon
 - **Uitleg in kleine stukjes** (zie `CLAUDE.md`, "Vragen stellen"): één begrip per

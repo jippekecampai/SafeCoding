@@ -23,6 +23,7 @@
       "Edit(.claude/settings.json)",
       "Edit(.claude/settings.local.json)",
       "Edit(.github/workflows/**)",
+      "Edit(.github/reis/**)",
       "Edit(.mcp.json)",
       "Edit(.npmrc)",
       "Edit(.gitattributes)",

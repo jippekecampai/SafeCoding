@@ -17,12 +17,12 @@ maakt je dagelijkse werk sneller: minder klikken, minder fouten, meer overzicht.
 - **Naslag:** skill `azure-veilig` (alle regels), `koppelingen` (API's, tools, MCP-servers,
   tokens).
 
-Deze lijst staat standaard in `voortgang.md` (uit `starter/voortgang.md`):
+Deze lijst staat standaard in `voortgang.md` (in de root van de gids):
 
 ```
 - [ ] 0. Kennismaking
 - [ ] 1. Werken met een AI-programmeermaat
-- [ ] 2. Je eigen repo, veilig opgezet (voor je scripts en Bicep)
+- [ ] 2. Je repo en accounts, veilig opgezet
 - [ ] A1. Je eigen playground inrichten
 - [ ] A2. Rechten: wie en wat mag wat
 - [ ] A3. Netwerk: NSG's, peering en load balancers

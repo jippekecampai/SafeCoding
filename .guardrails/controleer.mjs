@@ -23,8 +23,6 @@ const git = (...a) => {
   }
 };
 const heeft = (p) => existsSync(join(root, p));
-// In de gids-repo SafeCoding bouw je niet (hoofdstuk 0-2); hooks en gitleaks komen in hoofdstuk 2.
-const gids = heeft("starter") && heeft("scripts/nieuw-project.ps1");
 const uitkomst = [];
 const check = (ok, wat, oplossing, ernstig = true) => uitkomst.push({ ok, wat, oplossing, ernstig });
 
@@ -32,10 +30,10 @@ const check = (ok, wat, oplossing, ernstig = true) => uitkomst.push({ ok, wat, o
 const isRepo = git("rev-parse", "--is-inside-work-tree") === "true";
 check(isRepo, "Dit is een git-repo", "git init -b main");
 if (isRepo) {
-  check(git("config", "core.hooksPath") === ".githooks", "Git-hooks staan aan (core.hooksPath = .githooks)", "git config core.hooksPath .githooks", !gids);
+  check(git("config", "core.hooksPath") === ".githooks", "Git-hooks staan aan (core.hooksPath = .githooks)", "git config core.hooksPath .githooks");
   check(!git("ls-files", "--", ".env", "*.pem", "*.key"), "Geen .env of sleutelbestand in Git", "git rm --cached <bestand> en vervang het geheim (roteren)");
 }
-check(heeft(".githooks/pre-commit") && heeft(".githooks/pre-push"), "Hooks pre-commit en pre-push aanwezig", "scripts/nieuw-project opnieuw draaien met -Bijwerken");
+check(heeft(".githooks/pre-commit") && heeft(".githooks/pre-push"), "Hooks pre-commit en pre-push aanwezig", "Haal de nieuwste versie uit de gids (docs/01-start-hier.md, De gids bijwerken)");
 for (const h of [".githooks/pre-commit", ".githooks/pre-push"]) {
   if (heeft(h)) check(!readFileSync(join(root, h), "utf8").includes("\r\n"), `${h} heeft Unix-regeleinden`, "Zorg dat .gitattributes er staat en kopieer de hooks opnieuw");
 }
@@ -45,11 +43,11 @@ let gitleaks = null;
 try {
   gitleaks = execFileSync("gitleaks", ["version"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
 } catch {}
-check(!!gitleaks, `gitleaks geïnstalleerd${gitleaks ? ` (${gitleaks})` : ""}`, "Windows: winget install Gitleaks.Gitleaks   macOS: brew install gitleaks (hoofdstuk 2)", !gids);
+check(!!gitleaks, `gitleaks geïnstalleerd${gitleaks ? ` (${gitleaks})` : ""}`, "Windows: winget install Gitleaks.Gitleaks   macOS: brew install gitleaks (hoofdstuk 2)");
 
 // De AI-instellingen
-check(heeft(".guardrails/guard.mjs"), "De guard hook .guardrails/guard.mjs is aanwezig", "scripts/nieuw-project opnieuw draaien met -Bijwerken");
-check(heeft(".claude/skills/eerste-keer/SKILL.md"), "De skills staan waar Claude ze vindt (.claude/skills/)", "scripts/nieuw-project opnieuw draaien met -Bijwerken");
+check(heeft(".guardrails/guard.mjs"), "De guard hook .guardrails/guard.mjs is aanwezig", "Haal de nieuwste versie uit de gids (docs/01-start-hier.md, De gids bijwerken)");
+check(heeft(".claude/skills/eerste-keer/SKILL.md"), "De skills staan waar Claude ze vindt (.claude/skills/)", "Haal de nieuwste versie uit de gids (docs/01-start-hier.md, De gids bijwerken)");
 
 // Instellingen die de guardrails kunnen uitzetten: je eigen (~/.claude/settings.json) en de lokale
 // projectinstellingen (.claude/settings.local.json, die niet in git staan).
@@ -82,15 +80,15 @@ if (heeft(".claude/settings.json")) {
   try {
     s = JSON.parse(readFileSync(join(root, ".claude/settings.json"), "utf8"));
   } catch {}
-  check(s?.permissions?.disableBypassPermissionsMode === "disable" && JSON.stringify(s.hooks || {}).includes("guard.mjs"), "Claude-guardrails in het project (.claude/settings.json)", "scripts/nieuw-project opnieuw draaien met -Bijwerken");
+  check(s?.permissions?.disableBypassPermissionsMode === "disable" && JSON.stringify(s.hooks || {}).includes("guard.mjs"), "Claude-guardrails in het project (.claude/settings.json)", "Haal de nieuwste versie uit de gids (docs/01-start-hier.md, De gids bijwerken)");
 } else {
-  check(false, "Claude-guardrails in het project (.claude/settings.json)", "scripts/nieuw-project opnieuw draaien met -Bijwerken");
+  check(false, "Claude-guardrails in het project (.claude/settings.json)", "Haal de nieuwste versie uit de gids (docs/01-start-hier.md, De gids bijwerken)");
 }
 
 // Packages
 if (heeft("package.json")) {
   const npmrc = heeft(".npmrc") ? readFileSync(join(root, ".npmrc"), "utf8") : "";
-  check(/^\s*ignore-scripts\s*=\s*true/m.test(npmrc), "npm install-scripts staan uit (.npmrc)", "Zet .npmrc uit de starter terug");
+  check(/^\s*ignore-scripts\s*=\s*true/m.test(npmrc), "npm install-scripts staan uit (.npmrc)", "Zet .npmrc uit de gids terug");
 }
 
 // Uitkomst
@@ -100,6 +98,5 @@ for (const u of uitkomst) {
   console.log(`${teken} ${u.wat}${u.ok ? "" : `\n    oplossen: ${u.oplossing}`}`);
   if (!u.ok && u.ernstig) fout = true;
 }
-if (gids) console.log("\n(Dit is de gids-repo SafeCoding: hier bouw je niet. ! = komt in hoofdstuk 2 in je eigen repo.)");
 console.log(fout ? "\nDe guardrails zijn NIET compleet. Eerst oplossen, dan bouwen." : "\nDe guardrails staan. Veilig bouwen maar.");
 process.exit(fout ? 1 : 0);

@@ -13,7 +13,7 @@ woorden goed hebt beantwoord. Wil je een hoofdstuk nog eens: "doe hoofdstuk 8 no
 
 - [ ] 0. Kennismaking
 - [ ] 1. Werken met een AI-programmeermaat
-- [ ] 2. Je eigen repo, veilig opgezet (voor je scripts en Bicep)
+- [ ] 2. Je repo en accounts, veilig opgezet
 - [ ] A1. Je eigen playground inrichten
 - [ ] A2. Rechten: wie en wat mag wat
 - [ ] A3. Netwerk: NSG's, peering en load balancers
@@ -42,7 +42,7 @@ woorden goed hebt beantwoord. Wil je een hoofdstuk nog eens: "doe hoofdstuk 8 no
      Route "dashboard" (optioneel): je bouwt een eigen app en zet die in Azure. Zie skill
      reis, references/route-azure.md en route-dashboard.md. -->
 
-- Route (azure / dashboard):
+- Route (azure / dashboard): azure
 - Tenant: devtenant.onmicrosoft.com (de dev-tenant; inloggen met mijn eigen werkaccount als gast)
 - Abonnement:
 - Mijn resourcegroep:
