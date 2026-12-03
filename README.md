@@ -10,6 +10,10 @@ Voor iedereen bij een MSP: starter of ervaren beheerder.
 > [docs/00-inrichten-voor-je-msp.md](docs/00-inrichten-voor-je-msp.md): dev-tenant,
 > policies en budget, en (optioneel) de koppeling met je PSA. Daarna kunnen je collega's
 > hieronder beginnen.
+>
+> **Gebruik in een bedrijf vraagt een licentie.** Zelf bekijken en uitproberen is gratis.
+> Gebruik je de gids in je bedrijf, bijvoorbeeld met je collega's of voor klanten, dan heb
+> je een commerciële licentie nodig. Zie [Licentie](#licentie).
 
 ## 1. Installeren (eenmalig)
 
@@ -106,3 +110,19 @@ reis"**.
 
 Voor begeleiders: echt afdwingen op alle laptops kan met managed settings (Intune,
 `HKLM\SOFTWARE\Policies\ClaudeCode`). Wijzigingen aan de gids gaan via een pull request.
+
+## Licentie
+
+SafeCoding valt onder de [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+- **Gratis** voor niet-commercieel gebruik: zelf leren, uitproberen, onderwijs, en
+  organisaties zonder winstoogmerk (zie de licentietekst voor de precieze grenzen).
+- **Commercieel gebruik**, zoals een MSP of IT-bedrijf dat de gids met zijn medewerkers of
+  voor klanten gebruikt, vraagt een **commerciële licentie**. Neem daarvoor contact op via een
+  [issue in deze repo](https://github.com/jippekecampai/SafeCoding/issues/new?title=Commerci%C3%ABle%20licentie).
+
+Versies tot en met commit `1c8c883` (3 december 2026) zijn onder de MIT-licentie
+gepubliceerd; voor die versies blijft MIT gelden.
+
+"Claude" en "Claude Code" zijn merken van Anthropic. SafeCoding is een zelfstandig project en
+wordt niet door Anthropic aangeboden of ondersteund.

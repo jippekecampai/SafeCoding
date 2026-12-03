@@ -7,6 +7,11 @@ SafeCoding is een gids voor Claude Code: Claude begeleidt een collega door veili
 in Azure, en **guardrails** (een hook, toestemmingsregels, git-hooks, GitHub-controles en
 Azure Policy) dwingen de regels af. Alles is Nederlandstalig.
 
+## Licentie
+
+Gebruik je SafeCoding in je bedrijf, dan heb je een commerciële licentie nodig; zie
+[Licentie in de README](../README.md#licentie).
+
 ## 1. Een eigen kopie
 
 Maak een kopie (fork of nieuwe repo met deze inhoud) in de GitHub-organisatie van je MSP.
