@@ -153,7 +153,8 @@ de Azure-gegevens (OIDC) instelt; zie de commentaarregels in de workflow.
 ## 6. De eindtoets publiceren
 
 Aan het eind van de route doen je collega's een eindtoets: een spel in acht levels, met drie
-open vragen die Claude beoordeelt. Jij ziet wie geslaagd is en wat ze antwoordden. Dat
+open vragen die Claude beoordeelt, in het Nederlands of het Engels (de taal volgt de browser;
+rechtsboven wissel je). Jij ziet wie geslaagd is en wat ze antwoordden. Dat
 werkt alleen met **jullie eigen kopie**, in jullie eigen Claude-organisatie.
 
 1. Vraag Claude (in Claude Code, in de map `SafeCoding`, of in claude.ai met het bestand

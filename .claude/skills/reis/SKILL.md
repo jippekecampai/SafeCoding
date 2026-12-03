@@ -152,7 +152,7 @@ deel per bericht**, dan wachten op de leerling.
 
 ### De eindtoets
 Is het laatste hoofdstuk van de route af (A8, of 15 bij de route dashboard), geef dan de
-link naar de **eindtoets** uit `CLAUDE.md`, "Jouw MSP". Zeg erbij: een spel in acht
+link naar de **eindtoets** uit `CLAUDE.md`, "Jouw MSP". Zeg erbij: een spel (Nederlands of Engels) in acht
 levels over de hele reis, met drie open vragen die Claude beoordeelt; geslaagd bij 80% en
 geen open vraag op "nog niet"; de begeleider ziet de score en de antwoorden op de open
 vragen. Geef de link niet eerder: de toets hoort aan het eind. Staat er nog geen link,
