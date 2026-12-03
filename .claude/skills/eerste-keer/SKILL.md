@@ -15,6 +15,12 @@ gewoon toe.
    van de gids). Staat er een ✗, meld het dan eerst en help het
    oplossen; pas daarna verder. Een `!` is een waarschuwing, geen blokkade.
    Lees daarna `voortgang.md`, ook het profiel: daarop stem je de begeleiding af.
+   **Nieuwe versie van de gids?** Draai `git fetch origin` en `git rev-list --count
+   HEAD..origin/main` (alleen lezen). Is dat meer dan 0, dan heeft de begeleider de gids
+   bijgewerkt. Zeg: "Er is een nieuwe versie van de gids. Zal ik die ophalen?" Na een "ja":
+   `git merge origin/main` (zijn eigen werk en `voortgang.md` blijven staan). Lukt de merge
+   niet door een conflict, stop dan met `git merge --abort` en laat hem de begeleider vragen.
+   Lees daarna de skills opnieuw: ze kunnen veranderd zijn.
 2. Bij elke taak: bij welk hoofdstuk van zijn route hoort dit? Route azure: rechten → A2,
    NSG → A3, Key Vault → A4, logging → A5, Bicep → A6
    ([`../reis/references/route-azure.md`](../reis/references/route-azure.md)). Route

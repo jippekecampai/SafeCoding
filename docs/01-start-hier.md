@@ -83,21 +83,8 @@ aan het eind, of voor het uitrollen in de route dashboard): open op GitHub een p
 van `mijn-reis` naar `main`. De workflow `veiligheid` controleert hem; is hij groen, merge je
 hem zelf.
 
-**De gids bijwerken.** Komen er in de gids van je MSP nieuwe regels of skills bij, dan haal
-je die zo op. Alleen de bestanden van de guardrails en de reis worden vervangen; je eigen
-werk en `voortgang.md` blijven staan. Typ het zelf (Claude mag de guardrails niet
-aanpassen):
-
-```powershell
-git remote add gids https://github.com/JOUW-MSP/SafeCoding.git   # eenmalig; je begeleider geeft de link
-git fetch gids
-git switch -c gids-bijwerken
-git checkout gids/main -- CLAUDE.md .claude .guardrails .githooks .github/workflows .github/reis .gitattributes
-git commit -m "Gids bijgewerkt"
-git push -u origin gids-bijwerken
-```
-
-Open daarna een pull request en merge hem als `veiligheid` groen is. Daarna terug naar je
-eigen branch, met de nieuwe versie erin: `git switch mijn-reis` en `git pull origin main`.
+**Nieuwe versie van de gids.** Verbetert je begeleider de gids, dan zet hij de nieuwe versie
+in jouw kopie. Claude ziet dat aan het begin van een sessie en vraagt of hij hem zal ophalen.
+Je eigen werk en `voortgang.md` blijven staan.
 
 Verder: [02-werkwijze.md](02-werkwijze.md).

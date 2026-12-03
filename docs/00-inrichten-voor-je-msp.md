@@ -138,8 +138,12 @@ Dit kan alleen als jij een GitHub CLI hebt die is ingelogd (`gh auth login`) en 
 maken in de organisatie. Een collega kan ook zelf beginnen met **Start je reis** in de
 README; dan staat het issue op zijn eigen naam en krijgt hij net zo goed de mails.
 
-Wat je later in jullie gids verandert, halen collega's op zoals in
-`docs/01-start-hier.md`, "De gids bijwerken".
+**De cursussen bijwerken.** Verbeter je jullie gids (via een pull request), zeg dan in Claude,
+in de map van jullie gids: "werk de cursussen bij". Claude draait
+`scripts/cursus-bijwerken.mjs`: eerst een dry run met elke kopie en wat er verandert, na jouw
+"ja" echt. Alleen de bestanden van de gids gaan mee (regels, skills, guardrails, Cai, de
+lessen); het werk en de voortgang van je collega's blijven staan. Bij de collega ziet Claude
+de nieuwe versie aan het begin van de volgende sessie en haalt hem op na een "ja".
 
 ## 4. Optioneel: de koppeling met je PSA
 
