@@ -42,7 +42,7 @@ woorden goed hebt beantwoord. Wil je een hoofdstuk nog eens: "doe hoofdstuk 8 no
      Route "dashboard" (optioneel): je bouwt een eigen app en zet die in Azure. Zie skill
      reis, references/route-azure.md en route-dashboard.md. -->
 
-- Route (azure / dashboard):
+- Route (azure / dashboard): azure
 - Tenant: devtenant.onmicrosoft.com (de dev-tenant; inloggen met mijn eigen werkaccount als gast)
 - Abonnement:
 - Mijn resourcegroep:

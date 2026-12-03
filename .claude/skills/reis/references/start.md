@@ -163,7 +163,8 @@ doorvragen als hij wil. Neem er de tijd voor.
 
    De route is **azure**; zeg dat in de begroeting. Alleen bij de rol developer, of als hij
    zelf een app wil bouwen, noem je de route dashboard en vraag je welke hij wil. Kiest hij
-   de app: zet in `voortgang.md` de lijst uit [`route-dashboard.md`](route-dashboard.md).
+   de app: zet in `voortgang.md` de lijst uit [`route-dashboard.md`](route-dashboard.md)
+   en zet bij "Route" `dashboard` in plaats van `azure`.
 
    De resourcegroep vraag je pas in A1 ("Heb je al een eigen resourcegroep?" met opties
    "Ja" / "Nee, maken we nu"). Naar een begeleider vraag je niet.

@@ -32,7 +32,8 @@ Neem er de tijd voor. Je kunt altijd stoppen en later verdergaan: je voortgang s
 
 <!-- kaart: voet -->
 ---
-> 💬 **Zo werk je deze stap af:** open je repo in Claude en zeg **verder met de reis**.
+> 💬 **Zo werk je deze stap af:** open je repo in Claude en zeg **hallo** (de eerste keer)
+> of **verder met de reis**.
 > Claude legt uit, jij doet het, en Claude stelt de checkvragen. Is het hoofdstuk af, dan
 > zet Claude het vinkje in `voortgang.md`. Commit en push dat op je branch: ik controleer
 > het en zet hier de volgende stap neer. 🧐
