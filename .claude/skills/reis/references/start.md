@@ -65,26 +65,25 @@ hersteltest; netwerk, firewall → poortverzoek als code; VM's, Azure → VM-inv
 projecten (onboarding, provisioning, migratie) → een vaste projectstap als script met dry
 run, bijvoorbeeld een nieuwe omgeving of groep inrichten volgens een checklist.
 
-**Dan: het niveau.** Begin niet met uitleg. Het niveau vraag je in het keuzevenster van
-stap 3 hieronder (net begonnen / af en toe / dagelijks als beheerder). Pas daarna kies je
-de toon:
+**Dan: de uitleg, volledig, voor iedereen.** Alles in deze gids is nieuw, ook voor wie zijn
+vak kent: werken met een AI die commando's uitvoert, de guardrails, dry run eerst. Er is
+geen kortere versie. Leg elk begrip uit in twee à drie zinnen, met een vergelijking uit
+zijn werk (uit de focus en "Opleiding of werk"). Uitleg van Claude is anders dan uitleg
+van een collega of manager: er kijkt niemand mee, hij mag iets niet weten en zo vaak
+doorvragen als hij wil. Neem er de tijd voor.
 
-- **Ervaren** (beheerder, engineer, consultant): praat als vakgenoot. **Zelfde inhoud,
-  minder woorden**: elk punt uit de uitleg van het hoofdstuk komt aan bod, in één of twee
-  zinnen. Weglaten mag alleen: vergelijkingen, en uitleg van vakwoorden die hij dagelijks
-  gebruikt (wat een resourcegroep of NSG is). De basis van SafeCoding en van werken met
-  een AI die commando's uitvoert (wat er gaat gebeuren, de guardrails, `voortgang.md`,
-  tokens en context, prompt-injectie, skills, secrets, dry run) leg je altijd helemaal
-  uit: dat is nieuw, ook voor wie zijn vak kent. Niets wordt overgeslagen.
-  Waarom: uitleg van Claude is anders dan uitleg van een collega of manager. Er kijkt
-  niemand mee, je mag iets niet weten en zo vaak doorvragen als je wilt. Leg het dus
-  gewoon uit; houd je niet in omdat iemand ervaren is.
-- **Basis** of **nieuw**: de volledige uitleg hieronder, rustig, met vergelijkingen.
-
-Wie ervaren zegt, is dat ook tot het tegendeel blijkt. Blijkt iets nieuw, stel dan alleen
-dat onderwerp bij, zonder er een punt van te maken.
-
-**Uitleg**
+**Uitleg** (in kleine stukjes: elk punt hieronder is een eigen bericht, afgesloten met
+"Is dit helder, of zal ik iets anders uitleggen?"; "Wat zijn de guardrails" mag twee berichten zijn: waarom, en de zes lagen)
+- **Eerst het praktische: waar we werken.** Begin hiermee, vóór de inhoud, zodat hij weet
+  wat er op zijn laptop gebeurt:
+  - We controleren wat er geïnstalleerd is, en wat ontbreekt installeert hij zelf (Git,
+    Node, gitleaks, de Azure CLI), op het moment dat een hoofdstuk het nodig heeft.
+  - Deze map (SafeCoding) is de gids: hier staan de regels en de lessen, maar hier bouwt
+    hij niets. In hoofdstuk 2 maken we een **eigen map** (zijn eigen repo, bijvoorbeeld
+    `mijn-azure`) waarin hij gaat werken.
+  - Die map **opent hij daarna in Claude**: in Claude Desktop tabblad **Code** → map kiezen
+    (of in VS Code: Bestand → Map openen), en dan zegt hij "verder met de reis". Zeg nu
+    al dat dit komt, en zeg het in hoofdstuk 2 opnieuw, stap voor stap.
 - **Wat er gaat gebeuren.** Zeg het kort en concreet, zodat hij weet waar hij aan begint:
   1. Nu: kennismaken (hoofdstuk 0), werken met Claude en de guardrails (1), een eigen repo
      voor zijn scripts en Bicep (2).
@@ -95,7 +94,7 @@ dat onderwerp bij, zonder er een punt van te maken.
   3. Het einddoel: een resourcegroep die veilig is ingericht en als code vastligt, plus een
      script dat hem echt tijd scheelt, en dat hij elk onderdeel kan uitleggen.
 - **Wat zijn de guardrails.** Leg dit uit vóór je het woord "guardrails" ergens anders gebruikt (ook
-  niet in de uitkomst van `controleer.mjs`), voor iedereen, ook voor ervaren mensen:
+  niet in de uitkomst van `controleer.mjs`):
   - `CLAUDE.md` en de skills zijn afspraken, en een AI kan een afspraak vergeten of
     verkeerd opvolgen. De **guardrails** om Claude heen **dwingen** het af.
   - Zes lagen (tabel in `CLAUDE.md`, "De guardrails"): de **guard hook** (`.guardrails/guard.mjs`, een
@@ -104,7 +103,7 @@ dat onderwerp bij, zonder er een punt van te maken.
     vraagt), de **modus** (geen bypass; projectservers uit), de **git-hooks** (geen geheim
     in een commit, niet direct naar main), **GitHub** (scans en tests, uitrollen alleen na
     groen) en **Azure** (policies en budget).
-  - Vergelijking voor wie dat helpt: een firewall. Je vertrouwt je programma's, maar
+  - Vergelijking: een firewall. Je vertrouwt je programma's, maar
     verkeerd verkeer gaat toch niet door.
   - Ze werken alleen in Claude Code en het Code-tabblad, geopend op deze map. Wat erbuiten
     draait (de gewone chat, een andere AI-extensie, een MCP-server die niet is
@@ -114,9 +113,8 @@ dat onderwerp bij, zonder er een punt van te maken.
   een dashboard met een AI-functie in Azure, hoofdstuk 3 tot 15
   ([`route-dashboard.md`](route-dashboard.md)). Bied die alleen aan als hij dat wil.
 - Per hoofdstuk: korte uitleg, hij doet het zelf, jullie checken samen, een paar vragen.
-  Iedereen doet elk hoofdstuk helemaal, in volgorde; wie ervaren is, krijgt compactere
-  uitleg.
-- **`voortgang.md`**, altijd uitleggen, ook aan ervaren mensen: "Daarin staan je vinkjes
+  Iedereen doet elk hoofdstuk helemaal, in volgorde, met de volledige uitleg.
+- **`voortgang.md`**, altijd uitleggen: "Daarin staan je vinkjes
   per hoofdstuk (hoe ver je bent) en wat de AI over je leert. Je mag het lezen en
   verbeteren."
 - Zeg eerlijk hoe jij "leert": het model onthoudt niets tussen sessies. Wat je over hem
@@ -147,8 +145,9 @@ dat onderwerp bij, zonder er een punt van te maken.
      overleg met je begeleider (zie `CLAUDE.md`, "De guardrails").
    Zet de uitkomst onder "Mijn gereedschap". Wat ontbreekt, installeert hij zelf, op het
    moment dat een hoofdstuk het nodig heeft (het script zegt welk hoofdstuk).
-3. **Profiel: één venster, alleen wat je niet weet.** Direct na de begroeting, in
-   één keuzevenster (`AskUserQuestion`, zie CLAUDE.md "Vragen stellen"). Wat de
+3. **Profiel: alleen wat je niet weet.** Direct na de begroeting, in één keuzevenster
+   (`AskUserQuestion`, zie CLAUDE.md "Vragen stellen"), met vragen die op zichzelf te
+   snappen zijn (noem de onderwerpen in de vraag). Wat de
    PSA-MCP al gaf (naam, functie, werk), vraag je niet opnieuw.
    0. **Wie** (kop "Wie"), alleen zonder PSA-MCP: "Wat doe je?" Opties zoals
       "Beheerder of engineer" / "Consultant" / "Developer" en "Vertel me meer".
@@ -158,8 +157,6 @@ dat onderwerp bij, zonder er een punt van te maken.
       meer". Klopt het niet, dan vult hij het via Anders in. Zonder PSA-MCP of ticketgegevens: "Welk werk wil je sneller of met minder fouten doen?" met
       opties passend bij zijn functie ("VM's en opruimen", "Poortverzoeken en NSG's",
       "Gebruikers en groepen") en "Vertel me meer".
-   2. **Niveau** (kop "Niveau"): "Hoe ervaren ben je met Azure en scripting?" Opties:
-      "Dagelijks als beheerder" / "Af en toe" / "Net begonnen" / "Vertel me meer".
 
    De route is **azure**; zeg dat in de begroeting. Alleen bij de rol developer, of als hij
    zelf een app wil bouwen, noem je de route dashboard en vraag je welke hij wil. Kiest hij
@@ -168,18 +165,13 @@ dat onderwerp bij, zonder er een punt van te maken.
    De resourcegroep vraag je pas in A1 ("Heb je al een eigen resourcegroep?" met opties
    "Ja" / "Nee, maken we nu"). Naar een begeleider vraag je niet.
 
-   Vraag **niet** naar leeftijd, tijd per sessie of leerstijl, en **niet** per onderwerp
-   naar het niveau. Ga uit van "kort, eerst uitleg" en stel bij aan de hand van hoe hij
-   reageert; zet wat je merkt onder "Wat de AI over mij leert". Het niveau per onderwerp
-   vraag je **aan het begin van het hoofdstuk** waarin het speelt, met één keuzevraag
-   ("Werk je al met NSG's?" opties in wisselende volgorde: basis / nieuw / ervaren), en vul je dan in de tabel in.
-   Vraag niet naar achternaam, adres, geboortedatum of werkgever, en zet het e-mailadres
+   Vraag **niet** naar niveau, leeftijd, tijd per sessie of leerstijl: iedereen krijgt de
+   volledige uitleg. Zet wat je merkt onder "Wat de AI over mij leert". Vraag niet naar achternaam, adres, geboortedatum of werkgever, en zet het e-mailadres
    nergens neer: alles in het profiel gaat naar de AI-leverancier.
 4. **Laten zien.** Schrijf het profiel in `voortgang.md` en laat het zien: "Klopt dit?"
    Pas aan tot hij ja zegt.
-5. **Zeggen wat je ermee doet.** In drie regels: hoe je uitleg, tempo en voorbeelden
-   afstemt (skill `reis`, "Afstemmen op de leerling"), en dat de harde regels
-   en de guardrails voor iedereen gelden, ook als hij ergens ervaren in is.
+5. **Zeggen wat je ermee doet.** In twee regels: dat je voorbeelden uit zijn werk en
+   focus haalt, en dat de harde regels en de guardrails voor iedereen gelden.
 
 **Checkvragen**
 1. Wat gebeurt er in elk hoofdstuk, in welke volgorde?
@@ -193,10 +185,10 @@ kloppen, en hij weet hoe de reis loopt.
 
 ## Hoofdstuk 1 — Werken met een AI-programmeermaat
 
-> **Verplicht, ook voor ervaren collega's.** Dit is het fundament: zonder dit gaat iedereen
-> meteen de diepte in en weet niemand wat de AI wel en niet kan. Overslaan kan niet. Voor
-> wie ervaren is: compacte uitleg (vakwoorden mogen, geen vergelijkingen), maar **elk
-> begrip komt langs, elk doen-onderdeel wordt gedaan en elke checkvraag wordt gesteld**.
+> **Verplicht, voor iedereen, volledig.** Dit is het fundament: zonder dit gaat iedereen
+> meteen de diepte in en weet niemand wat de AI wel en niet kan. Overslaan of inkorten kan
+> niet: **elk begrip komt langs met uitleg en vergelijking, elk doen-onderdeel wordt gedaan
+> en elke checkvraag wordt gesteld**.
 
 **Leerdoel:** de leerling snapt wat een taalmodel is, waarom het fouten maakt, en hoe hij
 veilig met Claude werkt.
@@ -264,10 +256,10 @@ rondleiding door de skills heeft gehad. Nooit overslaan.
 
 ## Hoofdstuk 2 — Je eigen repo, veilig opgezet
 
-> **Verplicht, ook voor ervaren collega's.** Dit is het fundament: zonder dit gaat iedereen
-> meteen de diepte in en weet niemand wat de AI wel en niet kan. Overslaan kan niet. Voor
-> wie ervaren is: compacte uitleg (vakwoorden mogen, geen vergelijkingen), maar **elk
-> begrip komt langs, elk doen-onderdeel wordt gedaan en elke checkvraag wordt gesteld**.
+> **Verplicht, voor iedereen, volledig.** Dit is het fundament: zonder dit gaat iedereen
+> meteen de diepte in en weet niemand wat de AI wel en niet kan. Overslaan of inkorten kan
+> niet: **elk begrip komt langs met uitleg en vergelijking, elk doen-onderdeel wordt gedaan
+> en elke checkvraag wordt gesteld**.
 
 **Leerdoel:** de leerling heeft een eigen repo op GitHub met de SafeCoding-regels (route
 azure: voor zijn scripts, Bicep en notities; route dashboard: voor zijn app),
