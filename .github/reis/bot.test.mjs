@@ -137,3 +137,7 @@ test("de slotkaart noemt de begeleider en de eindtoets", () => {
   assert.match(KAARTEN.einde, /\{\{eindtoets\}\}/);
   assert.ok(KAARTEN.welkom);
 });
+
+test("eindtoetslink ook uit de skill reis", () => {
+  assert.equal(eindtoetsLink("link naar de **eindtoets**: https://claude.ai/artifact/UAF1"), "https://claude.ai/artifact/UAF1");
+});
