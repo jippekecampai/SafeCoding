@@ -36,8 +36,8 @@ jobs:
             [ -f "$f" ] || { echo "::error file=$f::ontbreekt: dit bestand hoort bij de guardrails"; ontbreekt=1; }
           done
           exit $ontbreekt
-      - name: Tests van de guard hook, de gereedschapscheck en de reisbot
-        run: node --test .guardrails/guard.test.mjs .guardrails/gereedschap.test.mjs .guardrails/installeer.test.mjs scripts/tenant-instellen.test.mjs .github/reis/bot.test.mjs
+      - name: Tests van de guard hook, de gereedschapscheck, de reisbot en de startscripts
+        run: node --test .guardrails/guard.test.mjs .guardrails/gereedschap.test.mjs .guardrails/installeer.test.mjs scripts/tenant-instellen.test.mjs scripts/cursus-starten.test.mjs .github/reis/bot.test.mjs
 
   geheimen:
     name: Geheimen-scan (gitleaks)

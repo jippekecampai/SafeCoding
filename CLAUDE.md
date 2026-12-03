@@ -333,6 +333,7 @@ bestanden in `references/` waar hij naar verwijst, en werk ernaar.
 | `observability` | Logs, metrics, traces en alerts, zonder persoonsgegevens. |
 | `agent-veiligheid` | Voor elk commando dat iets schrijft, verwijdert of uitrolt. |
 | `opleveren` | Voor elke commit, pull request of deploy. |
+| `cursus-starten` | Alleen voor de begeleider: de reis klaarzetten voor een collega. |
 
 ## Leermodus
 

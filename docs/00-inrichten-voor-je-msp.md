@@ -121,10 +121,25 @@ de naam van jouw dev-tenant neer, zodat elk commando kant-en-klaar te plakken is
    Open daarna op GitHub de pull request en merge hem. De controles in GitHub moeten groen
    zijn.
 
-Vanaf nu maken je collega's met **Start je reis** (Use this template) een eigen kopie van
-**jullie** gids (`https://github.com/VelzArt/SafeCoding`) en volgen ze de README. Wat je
-later in jullie gids verandert, halen zij op zoals in `docs/01-start-hier.md`, "De gids
-bijwerken".
+**Een collega laten beginnen.** Zeg in Claude, in de map van jullie gids: "start de cursus
+voor sam-jansen" (de GitHub-gebruikersnaam). Claude draait `scripts/cursus-starten.mjs`:
+eerst een dry run, na jouw "ja" echt. Dan gebeurt dit:
+
+1. Er komt een private kopie `safecoding-sam-jansen` in jullie organisatie.
+2. Sam krijgt toegang. Hoort hij niet bij de organisatie, dan krijgt hij eerst een
+   uitnodigingsmail van GitHub.
+3. Cai opent het issue **Jouw SafeCoding-reis** op naam van Sam. Sam krijgt een mail met
+   stap 0: installeren, één regel plakken die alles klaarzet, en "hallo" tegen Claude.
+4. Daarna gaat alles via Claude. Na elke stap krijgt Sam een mail van Cai; jij ook, als je
+   het issue volgt (**Watch**). Aan het eind staat de link naar de eindtoets in het issue,
+   en jij ziet de uitslag.
+
+Dit kan alleen als jij een GitHub CLI hebt die is ingelogd (`gh auth login`) en repo's mag
+maken in de organisatie. Een collega kan ook zelf beginnen met **Start je reis** in de
+README; dan staat het issue op zijn eigen naam en krijgt hij net zo goed de mails.
+
+Wat je later in jullie gids verandert, halen collega's op zoals in
+`docs/01-start-hier.md`, "De gids bijwerken".
 
 ## 4. Optioneel: de koppeling met je PSA
 

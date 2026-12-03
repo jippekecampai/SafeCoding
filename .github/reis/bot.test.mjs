@@ -120,3 +120,20 @@ test("merktekens van anderen tellen niet: alleen van de bot (filter zit in hoofd
   const m = merktekens([{ id: 7, body: "tekst <!-- reis:klaar=A1 --> meer" }]);
   assert.equal(m.get("klaar=A1"), 7);
 });
+
+test("wie is wie: LEERLING gaat voor wie pushte; onzin telt niet", async () => {
+  const { wieIsWie, welkom } = await import("./bot.mjs");
+  assert.deepEqual(wieIsWie({ LEERLING: "sam-jansen", GITHUB_ACTOR: "erik-b", BEGELEIDER: "erik-b" }), { leerling: "sam-jansen", begeleider: "erik-b" });
+  assert.deepEqual(wieIsWie({ LEERLING: "", GITHUB_ACTOR: "sam" }), { leerling: "sam", begeleider: "" });
+  assert.deepEqual(wieIsWie({ LEERLING: "x; echo", GITHUB_ACTOR: "sam", BEGELEIDER: "@@" }), { leerling: "sam", begeleider: "" });
+  const w = welkom(KAARTEN, { ...vars, begeleider: "@erik-b" }, "https://github.com/x/y/issues/1#issuecomment-9");
+  assert.match(w, /<!-- reis:welkom=sam -->/);
+  assert.match(w, /Hoi @sam! @erik-b heeft je SafeCoding-reis klaargezet/);
+  assert.match(w, /issuecomment-9/);
+});
+
+test("de slotkaart noemt de begeleider en de eindtoets", () => {
+  assert.match(KAARTEN.einde, /\{\{begeleider\}\}/);
+  assert.match(KAARTEN.einde, /\{\{eindtoets\}\}/);
+  assert.ok(KAARTEN.welkom);
+});

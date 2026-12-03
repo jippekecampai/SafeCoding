@@ -164,6 +164,11 @@ export function plan({ voortgang, merken, kaarten, repo, vars }) {
   return acties;
 }
 
+export function welkom(kaarten, vars, link) {
+  const tekst = vul(kaarten.welkom || "Hoi @{{login}}, je SafeCoding-reis staat klaar.", vars);
+  return `${merk("welkom", vars.login)}\n${tekst}${link ? `\n\nJe volgende stap: ${link}` : ""}`;
+}
+
 export const VOET = `---
 > **Zo werk je deze stap af:** open je repo in Claude en zeg **verder met de reis**. Claude legt uit, jij doet het, en Claude stelt de checkvragen. Is het hoofdstuk af, dan zet Claude het vinkje in \`voortgang.md\`. Commit en push dat op je branch: ik controleer het en zet hier de volgende stap neer.`;
 
@@ -186,9 +191,18 @@ async function gh(pad, { method = "GET", body } = {}) {
   return r.status === 204 ? null : r.json();
 }
 
+// Een GitHub-gebruikersnaam, of "" als het er geen is.
+export const gebruiker = (x) => (/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(String(x || "").trim()) ? String(x).trim() : "");
+
+// Wie de reis maakt: de repo-variabele LEERLING (gezet door scripts/cursus-starten.mjs),
+// anders wie pushte (wie zelf op "Start je reis" klikte).
+export function wieIsWie(env) {
+  return { leerling: gebruiker(env.LEERLING) || gebruiker(env.GITHUB_ACTOR), begeleider: gebruiker(env.BEGELEIDER) };
+}
+
 async function hoofd() {
   const repoNaam = process.env.GITHUB_REPOSITORY;
-  const login = process.env.GITHUB_ACTOR || "";
+  const { leerling: login, begeleider } = wieIsWie(process.env);
   const root = process.cwd();
   const lees = (p) => (existsSync(join(root, p)) ? readFileSync(join(root, p), "utf8") : null);
   const bestanden = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean);
@@ -201,15 +215,29 @@ async function hoofd() {
     naam: repoNaam.split("/")[1],
     issues: `${process.env.GITHUB_SERVER_URL || "https://github.com"}/${repoNaam}/issues`,
     eindtoets: eindtoetsLink(lees("CLAUDE.md")) || "(vraag je begeleider om de link)",
+    begeleider: begeleider ? `@${begeleider}` : "je begeleider",
   };
 
   await gh(`/repos/${repoNaam}/labels`, { method: "POST", body: { name: LABEL, color: "8EE6B5", description: "Je voortgang in de SafeCoding-gids" } });
   const bestaand = await gh(`/repos/${repoNaam}/issues?labels=${LABEL}&state=all&per_page=10`);
   let issue = bestaand.find((i) => !i.pull_request && i.user?.login === "github-actions[bot]");
   if (issue?.state === "closed") return console.log(`Reis is al afgerond (#${issue.number}).`);
+  const intro = vul(kaarten.intro || `Welkom @{{login}}!`, vars);
   if (!issue) {
-    issue = await gh(`/repos/${repoNaam}/issues`, { method: "POST", body: { title: TITEL, labels: [LABEL], body: vul(kaarten.intro || `Welkom @{{login}}!`, vars) } });
+    issue = await gh(`/repos/${repoNaam}/issues`, { method: "POST", body: { title: TITEL, labels: [LABEL], assignees: [login], body: intro } });
     console.log(`Issue #${issue.number} aangemaakt.`);
+  }
+  // Het issue hoort bij de leerling: dan krijgt hij elke stap als mail van GitHub.
+  // Heeft hij de uitnodiging nog niet geaccepteerd, dan lukt toewijzen nog niet: dan bij de
+  // volgende run opnieuw (Cai draait bij elke push en bij elke handmatige start).
+  let nieuwToegewezen = false;
+  const isLeerling = (a) => a.login.toLowerCase() === login.toLowerCase();
+  if (!issue.assignees?.some(isLeerling)) {
+    const r = await gh(`/repos/${repoNaam}/issues/${issue.number}/assignees`, { method: "POST", body: { assignees: [login] } });
+    if (r.assignees?.some(isLeerling)) {
+      nieuwToegewezen = true;
+      if (issue.body !== intro) await gh(`/repos/${repoNaam}/issues/${issue.number}`, { method: "PATCH", body: { body: intro } });
+    } else console.log(`@${login} heeft (nog) geen toegang; toewijzen lukt na het accepteren van de uitnodiging.`);
   }
   const comments = [];
   for (let p = 1; p < 20; p++) {
@@ -217,7 +245,14 @@ async function hoofd() {
     comments.push(...pagina.filter((c) => c.user?.login === "github-actions[bot]"));
     if (pagina.length < 100) break;
   }
-  const acties = plan({ voortgang, merken: merktekens(comments), kaarten, repo: { lees, bestanden }, vars });
+  const merken = merktekens(comments);
+  const acties = plan({ voortgang, merken, kaarten, repo: { lees, bestanden }, vars });
+  // Kwamen er al kaarten voordat de leerling erbij kwam (de kopie werd gemaakt voordat
+  // LEERLING gezet was), dan een welkomstbericht met een link naar waar hij is.
+  if (nieuwToegewezen && merken.size > 0 && !merken.has(`welkom=${login}`)) {
+    const laatste = [...comments].reverse().find((c) => /<!-- reis:kaart=/.test(c.body));
+    acties.unshift({ doe: "nieuw", body: welkom(kaarten, vars, laatste?.html_url) });
+  }
   for (const a of acties) {
     if (a.doe === "nieuw") await gh(`/repos/${repoNaam}/issues/${issue.number}/comments`, { method: "POST", body: { body: a.body } });
     else if (a.doe === "bijwerken") await gh(`/repos/${repoNaam}/issues/comments/${a.id}`, { method: "PATCH", body: { body: a.body } });

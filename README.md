@@ -35,7 +35,8 @@ klaar. Je begeleider volgt het issue mee.
    je kopie ophalen en **hallo** zeggen tegen Claude.
 3. Volg de stappen. Het echte werk doe je met Claude, en Cai houdt bij waar je bent.
 
-> Zit je al in je eigen kopie? [Ga naar je reis →](../../issues)
+> Heeft je begeleider de reis voor je klaargezet (je kreeg een mail of uitnodiging), of zit
+> je al in je eigen kopie? Dan hoef je niets aan te maken: [ga naar je reis →](../../issues)
 
 | Wie | Wat |
 |---|---|
@@ -59,19 +60,16 @@ winget install Anthropic.Claude Git.Git OpenJS.NodeJS.LTS Gitleaks.Gitleaks Micr
 
 🔄 **Sluit de terminal en open een nieuwe**, anders kent hij `git` en `node` nog niet.
 
-📥 **Je kopie ophalen**, de git-hooks aanzetten en de guardrails ook in je eigen
-Claude-instellingen zetten. Gebruik de naam van **jouw** kopie (Cai zet het commando met de
-juiste naam in je issue):
+📥 **Je kopie ophalen en klaarzetten**, met één regel. Gebruik de naam van **jouw** kopie
+(Cai zet de regel met de juiste naam in je issue):
 
 ```powershell
-git clone https://github.com/JOUW-NAAM/safecoding-sam.git
-cd safecoding-sam
-git config core.hooksPath .githooks
-node .guardrails/installeer.mjs --uitvoeren
-git switch -c mijn-reis
+git clone https://github.com/JOUW-NAAM/safecoding-sam.git; cd safecoding-sam; node scripts/starten.mjs
 ```
 
-Je werkt op de branch `mijn-reis`. Rechtstreeks naar `main` pushen houdt de gids tegen;
+Het startscript zegt bij elke stap wat het doet: de git-hooks aanzetten, de guardrails ook
+in je eigen Claude-instellingen zetten, een branch `mijn-reis` maken en controleren of alles
+staat. Je werkt op de branch `mijn-reis`. Rechtstreeks naar `main` pushen houdt de gids tegen;
 `main` verandert alleen via een pull request.
 
 🔑 **Claude Desktop:** log in met je werkaccount. Heeft je MSP een koppeling (MCP) met de

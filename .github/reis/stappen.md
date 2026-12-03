@@ -2,7 +2,8 @@
 De kaarten die Cai (de reisbot, .github/reis/bot.mjs) in het issue "Jouw SafeCoding-reis" zet.
 Per hoofdstuk een blok dat begint met een regel "kaart: <id>" in een HTML-commentaar; de id's
 komen uit de lijst in voortgang.md. Daarnaast: intro (de tekst van het issue), voet (onder
-elke kaart) en einde. {{login}}, {{repo}}, {{naam}}, {{issues}} en {{eindtoets}} vult Cai zelf in.
+elke kaart), welkom (als de leerling later aan het issue wordt toegevoegd) en einde.
+{{login}}, {{repo}}, {{naam}}, {{issues}}, {{eindtoets}} en {{begeleider}} vult Cai zelf in.
 Houd ze kort: de echte uitleg geeft Claude (skill reis). Dit bestand hoort bij de guardrails.
 -->
 
@@ -28,7 +29,12 @@ Je werkt in je eigen kopie van de gids, deze repo: **{{repo}}**. Geen codespace 
 alles draait op je laptop.
 
 Neem er de tijd voor. Je kunt altijd stoppen en later verdergaan: je voortgang staat in
-`voortgang.md` en hier.
+`voortgang.md` en hier. Na elke stap krijg je van GitHub een mail met wat ik zag en wat de
+volgende stap is.
+
+<!-- kaart: welkom -->
+Hoi @{{login}}! {{begeleider}} heeft je SafeCoding-reis klaargezet. Ik ben **Cai**, je
+reisbot. Bovenaan dit issue staat hoe het werkt; na elke stap krijg je een mail van mij.
 
 <!-- kaart: voet -->
 ---
@@ -53,22 +59,17 @@ kunt en met welk gereedschap je werkt. Dat komt in `voortgang.md`, het geheugen 
    ```
 
    Sluit de terminal en open een nieuwe.
-2. **Je kopie ophalen**, in een map naar keuze:
+2. **Je kopie ophalen en klaarzetten.** Plak deze regel in de nieuwe terminal:
 
    ```powershell
-   git clone https://github.com/{{repo}}.git
-   cd {{naam}}
-   git config core.hooksPath .githooks
-   node .guardrails/installeer.mjs --uitvoeren
+   git clone https://github.com/{{repo}}.git; cd {{naam}}; node scripts/starten.mjs
    ```
 
-3. **Een branch** om op te werken (rechtstreeks naar `main` pushen houdt de gids tegen):
-
-   ```powershell
-   git switch -c mijn-reis
-   ```
-
-4. Open de map in Claude Desktop (tabblad **Code**) of in Claude Code, en zeg **hallo**.
+   Het startscript zegt bij elke stap wat het doet: de git-hooks aanzetten, de guardrails
+   in je Claude-instellingen zetten, een branch `mijn-reis` maken en controleren of alles
+   staat.
+3. Open de map `{{naam}}` in Claude Desktop (tabblad **Code**, lokale sessie) of in Claude
+   Code, en zeg **hallo**. Vanaf hier gaat alles via Claude.
 
 ### Klaar als
 
@@ -401,7 +402,9 @@ Je pull request is gemerged, de controle is gedaan, je presentatie is gegeven en
 Elke stap is gedaan en gecontroleerd. Je hebt veilig gebouwd in Azure, met een AI als maat,
 en je weet waarom elke guardrail er staat.
 
-**Nog één ding:** de eindtoets, als je die nog niet deed: {{eindtoets}}
+**De afsluiter: de eindtoets.** Open hem hier en maak hem af: {{eindtoets}}
+Een spel in acht levels over de hele reis, met drie open vragen. {{begeleider}} ziet je
+uitslag.
 
 Wat nu? Je repo is van jou. Bouw verder, en begin voor iets nieuws een nieuw gesprek met
 Claude. De guardrails blijven gewoon aan staan.

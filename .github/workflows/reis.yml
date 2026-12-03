@@ -35,3 +35,6 @@ jobs:
         run: node .github/reis/bot.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Gezet door scripts/cursus-starten.mjs; leeg bij een kopie via "Start je reis".
+          LEERLING: ${{ vars.LEERLING }}
+          BEGELEIDER: ${{ vars.BEGELEIDER }}
