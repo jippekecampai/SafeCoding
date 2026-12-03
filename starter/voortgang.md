@@ -34,23 +34,6 @@ woorden goed hebt beantwoord. Wil je een hoofdstuk nog eens: "doe hoofdstuk 8 no
 - Opleiding of werk:
 - Waarom ik dit doe:
 - Focus (uit mijn projectwerk en tickets in de PSA; alleen onderwerpen):
-- Zo leer ik het liefst (standaard: kort, eerst uitleg):
-
-Mijn niveau per onderwerp (nieuw / basis / ervaren; de AI vraagt het per hoofdstuk en vult het hier in):
-
-| Onderwerp | Niveau | Toelichting |
-|---|---|---|
-| Programmeren (welke taal) | | |
-| Scripting (PowerShell, Bash, Azure CLI) | | |
-| Git en GitHub | | |
-| Werken met een AI-assistent | | |
-| Azure: resources, abonnementen, kosten | | |
-| Netwerk (VNet, NSG, private endpoints) | | |
-| Identiteit en rechten (Entra ID, RBAC, Graph) | | |
-| Policies en governance | | |
-| Logging en monitoring (Log Analytics, KQL) | | |
-| Infrastructuur als code (Bicep) | | |
-| Beveiliging en privacy (AVG) | | |
 
 ## Mijn route en Azure-omgeving
 

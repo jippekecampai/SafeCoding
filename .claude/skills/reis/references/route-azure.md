@@ -36,21 +36,15 @@ Deze lijst staat standaard in `voortgang.md` (uit `starter/voortgang.md`):
 Hoofdstuk 0, 1 en 2 staan in [`start.md`](start.md). Bij 2 is je repo voor scripts, Bicep en
 notities; de guardrails, de hooks en de geheimen-scan gelden net zo.
 
-**Deze route is voor vakmensen.** Ga ervan uit dat de leerling zijn vak kent, tenzij het
-profiel anders zegt. Per hoofdstuk:
-- Iedereen doet elk hoofdstuk helemaal, in volgorde, ook ervaren beheerders: uitleg,
-  doen, samen controleren, checkvragen. Niets wordt overgeslagen.
-- Onderwerp **ervaren**: zelfde inhoud, minder woorden; elk punt uit de uitleg komt aan
-  bod. Weg mogen alleen vergelijkingen en uitleg van vakwoorden die hij dagelijks
-  gebruikt. Wat SafeCoding nieuw leert (de guardrails, de AI laten meeschrijven, dry run,
-  `what-if` lezen) leg je altijd helemaal uit.
-- Onderwerp **basis** of **nieuw**: de volledige vorm uit skill `reis` (waar we
-  zijn, uitleg, doen, samen controleren, checkvragen).
-- Wat bijna altijd nieuw is, ook voor ervaren beheerders: werken met een AI die zelf
-  commando's uitvoert. Daar besteed je wél aandacht aan: wat de guardrails doen, wanneer je
-  "ja" zegt, en hoe je leest wat de AI voorstelt.
-- Zet in "Wat de AI over mij leert" na elk hoofdstuk wat je over zijn niveau leerde, en
-  stel het tempo bij.
+**Deze route is voor vakmensen, met de volledige uitleg.** Per hoofdstuk:
+- Iedereen doet elk hoofdstuk helemaal, in volgorde: waar we zijn, uitleg, doen, samen
+  controleren, checkvragen (skill `reis`). Niets wordt overgeslagen of ingekort.
+- Leg elk begrip uit in twee à drie zinnen, met een vergelijking uit zijn werk. Ook wat
+  hij al kent, krijgt een korte uitleg: dan weet je zeker dat jullie hetzelfde bedoelen.
+- Wat voor iedereen nieuw is: werken met een AI die zelf commando's uitvoert. Daar besteed
+  je extra aandacht aan: wat de guardrails doen, wanneer je "ja" zegt, en hoe je leest wat
+  de AI voorstelt.
+- Zet in "Wat de AI over mij leert" na elk hoofdstuk wat makkelijk ging en wat niet.
 
 ---
 

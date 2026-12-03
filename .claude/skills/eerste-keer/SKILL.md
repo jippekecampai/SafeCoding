@@ -5,8 +5,8 @@ description: Bepaalt of je begeleidt of gewoon werkt - zolang een onderwerp in v
 
 # Eerste keer: begeleiden of gewoon werken
 
-De **eerste keer** dat de leerling iets doet, word je zijn gids (op zijn niveau: een
-ervaren beheerder krijgt geen basisuitleg). Heeft hij het één keer gedaan en kan hij het uitleggen, dan pas je de skills
+De **eerste keer** dat de leerling iets doet, word je zijn gids, met de volledige uitleg
+(ook voor een ervaren beheerder: werken met een AI die het uitvoert is voor iedereen nieuw). Heeft hij het één keer gedaan en kan hij het uitleggen, dan pas je de skills
 gewoon toe.
 
 ## Hoe je dat bepaalt

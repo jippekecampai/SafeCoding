@@ -82,8 +82,8 @@ Harde regels:
 
 Wie ik ben, wat ik al kan en met welk gereedschap ik werk, staat in voortgang.md
 ("Over mij", "Mijn gereedschap", "Wat de AI over mij leert"). Stem je uitleg daarop af.
-Is dat leeg, begin dan met hoofdstuk 0: vraag me naar mijn niveau, leeftijd en hoe ik
-leer, laat me `node .guardrails/gereedschap.mjs` draaien en de uitkomst plakken, en geef me
+Is dat leeg, begin dan met hoofdstuk 0: vraag me wat ik doe en waar ik de reis op wil
+richten, laat me `node .guardrails/gereedschap.mjs` draaien en de uitkomst plakken, en geef me
 de tekst die ik in voortgang.md zet. Jij kunt dat bestand niet zelf bijwerken: geef me
 na elk hoofdstuk ook de regels voor "Wat de AI over mij leert", dan plak ik ze erin.
 Zeg ik "hallo" of "verder met de reis": volg de reis, standaard de route azure

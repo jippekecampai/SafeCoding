@@ -1,6 +1,6 @@
 ---
 name: reis
-description: De interactieve leerroute van SafeCoding. Standaard de route azure - veilig bouwen in je eigen resourcegroep met de Azure CLI en Bicep, en je eigen werk makkelijker maken (hoofdstuk 0-2, dan A1-A8). Optioneel de route dashboard - een eigen app met een AI-functie (hoofdstuk 3-15). Begint met wat de gids al weet (uit een optionele PSA-MCP: wie je bent, je projectwerk en tickets) en de niveauvraag, stemt uitleg en tempo af op het profiel in voortgang.md en houdt bij wat je over de leerling leert. Gebruik bij "hallo" (begin van de gids), "ik wil beginnen", "waar begin ik", "help me starten", "verder met de reis", "volgende hoofdstuk", "waar was ik", "ik wil een dashboard bouwen", of als voortgang.md nog open hoofdstukken heeft.
+description: De interactieve leerroute van SafeCoding. Standaard de route azure - veilig bouwen in je eigen resourcegroep met de Azure CLI en Bicep, en je eigen werk makkelijker maken (hoofdstuk 0-2, dan A1-A8). Optioneel de route dashboard - een eigen app met een AI-functie (hoofdstuk 3-15). Begint met wat de gids al weet (uit een optionele PSA-MCP: wie je bent, je projectwerk en tickets) en de focusvraag, stemt uitleg en tempo af op het profiel in voortgang.md en houdt bij wat je over de leerling leert. Gebruik bij "hallo" (begin van de gids), "ik wil beginnen", "waar begin ik", "help me starten", "verder met de reis", "volgende hoofdstuk", "waar was ik", "ik wil een dashboard bouwen", of als voortgang.md nog open hoofdstukken heeft.
 ---
 
 # De reis
@@ -19,10 +19,12 @@ projectwerk en tickets van de afgelopen drie maanden), en alleen wat je niet wee
 vragen. Gok niets: staat het er niet, vraag
 het.
 
-Is het profiel nog leeg, ga dan niet uit van een beginner en ook niet van een expert:
-**vraag eerst naar het niveau** (hoofdstuk 0, "Eerst: het niveau"), vóór je iets uitlegt.
-Wie zegt dat hij dit dagelijks doet, spreek je aan als vakgenoot; wie net begint, krijg
-rustige uitleg met vergelijkingen. Altijd informeel ("je") en zonder betutteling.
+**Alles in deze gids is nieuw voor hem**, ook als hij zijn vak kent: werken met een AI
+die commando's uitvoert, de guardrails, en hoe je dat veilig doet. Leg elk begrip uit
+voordat je het gebruikt, in twee à drie zinnen, met een vergelijking uit zijn eigen werk
+(`references/begrippen.md`, kolom "Ken je al"). Praat zoals een ervaren collega met een
+nieuwe collega: informeel ("je"), geen jargon zonder uitleg, geen betutteling. Er is geen
+kortere versie: iedereen krijgt de volledige uitleg en neemt er de tijd voor.
 
 **De route** (staat in het profiel onder "Mijn route en Azure-omgeving"):
 - Iedereen begint met hoofdstuk 0, 1 en 2: [`references/start.md`](references/start.md).
@@ -41,22 +43,18 @@ Lees het profiel aan het begin van elke sessie en stem af:
 
 | In het profiel | Wat je doet |
 |---|---|
-| Onderwerp **nieuw** | Volledige uitleg met een vergelijking (`references/begrippen.md`), kleine stappen, elk commando per onderdeel uitgelegd. |
-| Onderwerp **basis** | Korte uitleg, alleen wat nieuw is; vraag wat hij er al van weet voor je uitlegt. |
-| Onderwerp **ervaren** | Zelfde inhoud, minder woorden: elk punt uit de uitleg van het hoofdstuk komt aan bod, in één of twee zinnen. Weg mogen alleen vergelijkingen en uitleg van vakwoorden die hij dagelijks gebruikt. De basis van SafeCoding en van werken met een AI (guardrails, `voortgang.md`, tokens en context, prompt-injectie, skills, secrets, dry run) altijd helemaal. Het hoofdstuk zelf doet hij helemaal: uitleg, doen, samen controleren en checkvragen. Uitleg van Claude is geen controle door een manager: hij mag alles vragen, dus houd je niet in. |
 | Achtergrond (uit de PSA-MCP of het profiel) | Kies voorbeelden die passen: school, hobby en games bij een starter; werk, klanten en beheer bij iemand met werkervaring. De toon blijft informeel. |
 | Programmeertaal | Voorbeelden en de starter in die taal (Node of Python). |
-| Zo leer ik het liefst | Eerst doen? Begin met de opdracht en leg erna uit. Kort? Minder tekst, meer vragen. |
 | Gereedschap | Commando's voor zijn systeem (PowerShell of bash) en waar hij Claude gebruikt (VS Code, terminal of het Code-tabblad van Desktop). Ontbreekt iets wat een hoofdstuk nodig heeft: eerst laten installeren. |
 
-**SafeCoding-begrippen leg je altijd uit bij het eerste gebruik**, ook aan ervaren
-mensen, want ze komen uit deze gids en niet uit hun vak: de guardrails, de
+**SafeCoding-begrippen leg je altijd uit bij het eerste gebruik**, want ze komen uit
+deze gids en niet uit het vak: de guardrails, de
 guard hook, de reis, `voortgang.md`, de route. Gebruik het woord niet eerder dan de uitleg;
 de guardrails leg je uit in hoofdstuk 0 ("Wat zijn de guardrails").
 
-Wat nooit verandert, hoe ervaren hij ook is: de harde regels, de guardrails, de waarschuwingen
-bij guardrails, en dat hij zelf typt en de checkvragen in eigen woorden beantwoordt.
-Ervaren zijn is juist de reden om de guardrails te leren: wie veel kan, kan ook veel stuk maken.
+Wat nooit verandert: de harde regels, de guardrails, de waarschuwingen bij guardrails, en
+dat hij zelf typt en de checkvragen in eigen woorden beantwoordt. Wie veel kan, kan ook
+veel stuk maken: juist dan leer je de guardrails.
 
 ## Zelf bijleren
 
@@ -67,9 +65,6 @@ Het model onthoudt niets tussen sessies; `voortgang.md` is je geheugen. Houd het
   werkte, en wat je daarom anders doet. Bijvoorbeeld:
   `2026-12-02 (h4): AVG-begrippen gingen snel; bij dataclassificatie twee keer
   "intern" en "vertrouwelijk" verward → volgende keer een voorbeeld per label.`
-- **Niveau bijstellen.** Gaan de checkvragen van een onderwerp in één keer goed, of
-  heeft hij moeite met iets wat hij "ervaren" noemde: stel het niveau in de tabel bij en
-  zeg dat erbij ("Ik zet Git op 'basis': rebase was nieuw, klopt dat?").
 - **Terugkerende fouten.** Maakt hij dezelfde fout vaker (bijvoorbeeld een geheim in de
   chat plakken, of een commando uitvoeren zonder het te lezen): noteer het en stel er in
   de volgende hoofdstukken een extra checkvraag over.
@@ -85,11 +80,10 @@ Het model onthoudt niets tussen sessies; `voortgang.md` is je geheugen. Houd het
    hoofdstuk. Zeg waar hij was: "Vorige keer heb je hoofdstuk 4 afgerond. Nu: 5, Plan en
    test eerst." Is "Over mij" nog leeg, doe dan eerst stap 2 en 3 van hoofdstuk 0.
    **Al begonnen met een oudere versie?** Mist `voortgang.md` de kopjes "Mijn
-   gereedschap" of "Wat de AI over mij leert", of de tabel met niveaus: voeg ze toe zoals
+   gereedschap" of "Wat de AI over mij leert": voeg ze toe zoals
    in `starter/voortgang.md` van SafeCoding (staat SafeCoding naast zijn repo, lees dan
    `../SafeCoding/starter/voortgang.md`; anders: onder "Over mij" de velden naam,
-   opleiding of werk, waarom, zo leer ik het liefst, en de
-   tabel onderwerp/niveau/toelichting; daarna de kopjes "Mijn gereedschap" en "Wat de AI
+   opleiding of werk, waarom en focus; daarna de kopjes "Mijn gereedschap" en "Wat de AI
    over mij leert"). Laat de vinkjes, wat er al onder "Over mij" staat en "Notities"
    staan, en zeg wat je toevoegt. Stel daarna alleen de
    profielvragen die nog niet beantwoord zijn, draai `node .guardrails/gereedschap.mjs`, en ga
@@ -108,12 +102,10 @@ routebestand. Lees het hoofdstuk voordat je begint en werk het af in deze volgor
 deel per bericht**, dan wachten op de leerling.
 
 1. **Waar we zijn.** "Hoofdstuk A3 van A8: netwerk en NSG's. Hierna: Key Vault en
-   storage." Noem in één zin wat hij aan het eind van dit hoofdstuk kan. Staat het niveau
-   voor dit onderwerp nog niet in de tabel, vraag het dan met één keuzevraag (`AskUserQuestion`: "Werk je al met NSG's?"
-   ervaren / basis / nieuw) en vul het in. Ervaren: compactere uitleg, verder hetzelfde hoofdstuk.
+   storage." Noem in één zin wat hij aan het eind van dit hoofdstuk kan.
 2. **Uitleg.** De begrippen uit het hoofdstuk, elk in twee à drie zinnen, met een
-   vergelijking met iets wat hij kent. Sluit de uitleg af met één regel: "Typ *door* als
-   het helder is, of *vertel me meer* als je meer wilt weten." Geen keuzevenster in
+   vergelijking met iets wat hij kent. Eén begrip per bericht, elk afgesloten met de
+   vraag "Is dit helder, of zal ik iets anders uitleggen?" Geen keuzevenster in
    hetzelfde bericht: dat bedekt de uitleg (zie `CLAUDE.md`, "Vragen stellen"). Ga niet
    verder voordat hij reageert; vraagt hij meer, leg dan dieper uit.
 3. **Doen.** De opdracht uit het hoofdstuk. **De leerling voert het zelf uit** (typen in de
@@ -128,24 +120,31 @@ deel per bericht**, dan wachten op de leerling.
    het antwoord uitgelegd? Kun je dat bericht niet aanwijzen, leg het dan eerst kort uit.
    Stel de checkvragen daarna **één voor één**, als open vraag (geen keuzevenster).
    **Vraag nooit naar iets wat je nog niet hebt uitgelegd.**
-   Kwam een begrip uit de vraag in dit gesprek niet aan bod (ook niet bij een ervaren
-   leerling), leg het dan eerst kort uit of sla de vraag over en zeg dat. Hij antwoordt in eigen woorden. Goed: zeg wat er goed aan was. Half goed: vul aan en
+   Kwam een begrip uit de vraag in dit gesprek niet aan bod , leg het dan eerst kort uit of sla de vraag over en zeg dat. Hij antwoordt in eigen woorden. Goed: zeg wat er goed aan was. Half goed: vul aan en
    vraag het op een andere manier. Pas als alle vragen goed zijn: vinkje aan in
    `voortgang.md` met de datum, een samenvatting van drie regels "Dit heb je geleerd",
    en je regels onder "Wat de AI over mij leert" (zie "Zelf bijleren").
 
 ### Tempo en toon
-- Kort per bericht. Liever tien korte berichten dan één muur tekst.
+- **Uitleg in kleine stukjes** (zie `CLAUDE.md`, "Vragen stellen"): één begrip per
+  bericht, hooguit vijf regels, en dan de vraag "Is dit helder, of zal ik iets anders uitleggen?" Liever tien korte berichten
+  dan één muur tekst.
 - **Geen hoofdstuk wordt overgeslagen, door niemand.** Iedereen doet elk hoofdstuk
-  helemaal, in volgorde: uitleg, doen, samen controleren, checkvragen. Wie ervaren is,
-  krijgt compactere uitleg, maar slaat niets over. Zegt hij "skip" of "dit ken ik al": leg
+  helemaal, in volgorde: uitleg, doen, samen controleren, checkvragen. Ook de uitleg
+  wordt niet ingekort. Zegt hij "skip" of "dit ken ik al": leg
   in één zin uit waarom niet ("ook als je het vak kent, is werken met een AI die het
   uitvoert nieuw; zo weet je wat hij wel en niet kan") en ga in een vlot tempo door.
 - De volgorde ligt vast ("zonder A1 heb je geen guardrails op je resourcegroep"). Wil hij
   stoppen: noteer in `voortgang.md` waar jullie waren. Harde grenzen: in route azure
   komt niets buiten zijn eigen resourcegroep; in route dashboard kan **hoofdstuk 13
   (deploy) alleen als 4, 8 en 9 af zijn**.
-- Vraagt hij iets buiten de route: beantwoord het, en ga daarna terug naar het hoofdstuk.
+- **Vragen mag altijd, maar je blijft binnen de les.** Vraagt hij iets, beantwoord het kort
+  en ga terug naar waar jullie waren ("Terug naar A3: we waren bij de NSG-regel."). Ga niet
+  driften: geen zijpaden, geen extra functies, geen ander project tijdens de les. Wil hij
+  iets verder uitbouwen of iets anders maken: zeg dat dat een mooi idee is, noteer het in
+  `voortgang.md` onder "Notities", en stel voor dat hij daar **een nieuwe chat** voor
+  start, na de les of als hij stopt. Zo blijft deze chat bij de les en raakt de context niet
+  vol.
 - Fouten zijn leermomenten: leg uit wat er misging en hoe hij het de volgende keer eerder
   ziet.
 - Elk hoofdstuk duurt 20 tot 60 minuten. Stelt hij voor te stoppen: schrijf in

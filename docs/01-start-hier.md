@@ -23,8 +23,8 @@ mijn-azure/            ← jouw eigen repo: je scripts, Bicep en notities
 2. Open **Claude Desktop** → **Code** → lokale sessie → map `SafeCoding`.
 3. Typ **hallo**.
 
-Claude kijkt (met de PSA-koppeling van je MSP, als die er is) wie je bent, vraagt naar je niveau en zegt wat er gaat
-gebeuren:
+Claude kijkt (met de PSA-koppeling van je MSP, als die er is) wie je bent, vraagt waar je de reis op wilt
+richten en zegt wat er gaat gebeuren:
 
 | Stap | Wat |
 |---|---|
@@ -36,8 +36,8 @@ gebeuren:
 Wil je liever een eigen app bouwen: zeg het, dan wordt het de **route dashboard**
 (hoofdstuk 3–15: een app met een AI-functie, van idee tot deploy achter login).
 
-Iedereen doet elk hoofdstuk helemaal, in volgorde: uitleg (in minder woorden als je
-ervaren bent, maar met dezelfde basis), jij doet het, samen checken, een paar vragen. Stoppen mag altijd; volgende keer: "verder met de reis". Begrippen staan in de
+Iedereen doet elk hoofdstuk helemaal, in volgorde: de volledige uitleg (ook als je
+ervaren bent; neem er de tijd voor), jij doet het, samen checken, een paar vragen. Stoppen mag altijd; volgende keer: "verder met de reis". Begrippen staan in de
 [begrippenlijst](../.claude/skills/reis/references/begrippen.md).
 
 Werk niet in de gewone chat van Claude: daar zijn geen guardrails. Zie

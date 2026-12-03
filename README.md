@@ -4,7 +4,8 @@ Veilig bouwen met AI, in **Claude Desktop**. Claude begeleidt je stap voor stap,
 het werk zelf, en **guardrails** houden Claude tegen als hij iets doet wat niet mag: geen
 secrets in code, geen persoonsgegevens naar buiten, niets in Azure wat je niet bedoelde.
 Claude legt in de kennismaking uit wat ze precies doen.
-Voor iedereen bij een MSP: starter of ervaren beheerder.
+Voor iedereen bij een MSP, starter of ervaren beheerder. Iedereen krijgt de volledige
+uitleg: neem er de tijd voor.
 
 > **Begeleider of MSP die de gids wil gebruiken?** Begin bij
 > [docs/00-inrichten-voor-je-msp.md](docs/00-inrichten-voor-je-msp.md): dev-tenant,
@@ -76,13 +77,13 @@ Dan gebeurt dit:
   afgelopen drie maanden mee bezig was (je projectwerk en je tickets, alleen onderwerpen
   en aantallen), en begroet je daarmee: "Hoi Sam, je bent …, je doet veel …, daar richten
   we ons op." Wat hij zelf kan opzoeken, vraagt hij niet.
-- 🧭 Eén venster met twee keuzevragen: klopt die focus, en hoe ervaren ben je. De route
-  is **azure**; wil je liever een eigen app bouwen, zeg het dan.
+- 🧭 Eén keuzevraag: klopt die focus. De route is **azure**; wil je liever een eigen app
+  bouwen, zeg het dan.
 - ✅ Hij checkt of de guardrails goed staan en welke tools en AI-koppelingen je hebt.
-- 📘 Daarna per hoofdstuk: korte uitleg, jij doet het, samen checken, een paar vragen.
-  De basis (werken met AI, tokens, prompt-injectie, guardrails, skills, secrets) doet
-  iedereen, en daarna elk hoofdstuk van je route, in volgorde. Ben je ervaren, dan is de
-  uitleg korter; je slaat niets over.
+- 📘 Daarna per hoofdstuk: uitleg in kleine stukjes, jij doet het, samen checken, een paar
+  vragen. De basis (werken met AI, tokens, prompt-injectie, guardrails, skills, secrets)
+  doet iedereen, en daarna elk hoofdstuk van je route, in volgorde. Iedereen krijgt de
+  volledige uitleg; je slaat niets over.
 
 Je voortgang staat in `voortgang.md`. Stoppen mag altijd; volgende keer: **"verder met de
 reis"**.
