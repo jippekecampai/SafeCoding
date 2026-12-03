@@ -155,3 +155,9 @@ test("de eerste mail (het issue) begint meteen met Start hier, in gewone taal", 
   const merken = merktekens([{ id: null, body: t }]);
   assert.deepEqual(plan({ voortgang: VOORTGANG, merken, kaarten: KAARTEN, repo: repoMet(VOORTGANG), vars }), []);
 });
+
+test("voor wie is het issue: de @naam in de kop", async () => {
+  const { welkomVoor, introTekst } = await import("./bot.mjs");
+  assert.equal(welkomVoor(introTekst(KAARTEN, { ...vars, login: "Sam-J" })), "sam-j");
+  assert.equal(welkomVoor("geen kop"), "");
+});
