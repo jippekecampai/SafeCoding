@@ -42,10 +42,13 @@ test("startscript: branch maken, wisselen of blijven", () => {
   assert.equal(branchActie("iets-anders", ["main"]), "blijf");
 });
 
-test("cursus voor jezelf: geen uitnodiging (de eigenaar kan geen medewerker worden)", () => {
-  const p = plan({ ...basis, leerling: "Erik-B" });
-  assert.ok(!p.some((s) => s.gh.includes("api")));
+test("leerling is de eigenaar: geen uitnodiging (de eigenaar kan geen medewerker worden)", () => {
   assert.equal(plan({ ...basis, leerling: "velzart" }).some((s) => s.gh.includes("api")), false);
+});
+
+test("leerling is ook de begeleider, maar niet de eigenaar: wel een uitnodiging", () => {
+  const p = plan({ ...basis, owner: "Github-campai", template: "Github-campai/SafeCoding", leerling: "jippekecampai", begeleider: "jippekecampai", begeleiderToegang: true });
+  assert.deepEqual(p.filter((s) => s.gh.includes("api")).map((s) => s.gh[3]), ["repos/Github-campai/safecoding-sam-jansen/collaborators/jippekecampai"]);
 });
 
 test("gedeeld account als eigenaar: de begeleider krijgt ook toegang", () => {

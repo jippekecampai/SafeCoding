@@ -46,8 +46,8 @@ export function plan({ leerling, owner, naam, template, begeleider, begeleiderTo
   if (!repoNaamOk(naam)) throw new Error("Ongeldige repo-naam. Geef --naam <naam>.");
   if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(template)) throw new Error("Kan jullie gids niet vinden. Draai dit in de map van de gids.");
   const repo = `${owner}/${naam}`;
-  // Start je de cursus voor jezelf, dan heb je al toegang (en kan GitHub je niet uitnodigen).
-  const zelf = [owner, begeleider].some((x) => x && x.toLowerCase() === leerling.toLowerCase());
+  // Is de leerling zelf de eigenaar, dan heeft hij al toegang (en kan GitHub hem niet uitnodigen).
+  const zelf = owner.toLowerCase() === leerling.toLowerCase();
   return [
     { wat: `Private kopie ${repo} maken van ${template}`, gh: ["repo", "create", repo, "--private", "--template", template, "--description", `SafeCoding-reis van ${leerling}`] },
     { wat: `LEERLING = ${leerling}`, gh: ["variable", "set", "LEERLING", "--body", leerling, "--repo", repo] },
