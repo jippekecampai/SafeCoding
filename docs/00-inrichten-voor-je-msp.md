@@ -7,6 +7,20 @@ SafeCoding is een gids voor Claude Code: Claude begeleidt een collega door veili
 in Azure, en **guardrails** (een hook, toestemmingsregels, git-hooks, GitHub-controles en
 Azure Policy) dwingen de regels af. Alles is Nederlandstalig.
 
+**In het kort** (ongeveer een uur, eenmalig):
+
+| Stap | Wat | Waar |
+|---|---|---|
+| 1 | Een eigen kopie van de repo | GitHub, en daarna op je laptop |
+| 2 | Een dev-tenant met policies en budget | Azure |
+| 3 | Je tenantnaam invullen met één script | Terminal, in de map van de repo |
+| 4 | (optioneel) De koppeling met je PSA | `CLAUDE.md` |
+| 5 | (aanrader) Afdwingen op alle laptops | Intune of de beheerinstellingen van Claude |
+| 6 | Controleren | Terminal en Claude |
+
+Nodig op je laptop: Git, Node.js, gitleaks, de Azure CLI en Claude Code (of Claude Desktop).
+Zie [stap 1 van de README](../README.md#1-installeren-eenmalig).
+
 ## Licentie
 
 Gebruik je SafeCoding in je bedrijf, dan heb je een commerciële licentie nodig; zie
@@ -14,9 +28,21 @@ Gebruik je SafeCoding in je bedrijf, dan heb je een commerciële licentie nodig;
 
 ## 1. Een eigen kopie
 
-Maak een kopie (fork of nieuwe repo met deze inhoud) in de GitHub-organisatie van je MSP.
-Wijzigingen aan de gids gaan daarna via pull requests, zodat jij ziet wat er verandert aan
-de guardrails.
+Je collega's gebruiken straks **jullie eigen kopie**, niet deze repo. Zo bepaal jij wat er
+in de gids en de guardrails verandert.
+
+1. **Op GitHub:** klik rechtsboven op **Fork** en kies de organisatie van je MSP (of maak
+   een nieuwe, privé repo en zet deze inhoud erin). Hieronder heet die organisatie
+   `VelzArt`; gebruik je eigen naam.
+2. **Op je laptop**, in een terminal (Windows: <kbd>⊞ Win</kbd>, typ `Terminal`,
+   <kbd>Enter</kbd>):
+
+   ```powershell
+   git clone https://github.com/VelzArt/SafeCoding.git
+   cd SafeCoding
+   ```
+
+   Alles hieronder doe je in deze map (`SafeCoding`), in dezelfde terminal.
 
 ## 2. Een dev-tenant om in te oefenen
 
@@ -43,15 +69,46 @@ Collega's bouwen nooit in de productietenant of bij een klant, maar in een apart
 
 ## 3. Je tenantnaam invullen
 
-In de gids staat overal `devtenant.onmicrosoft.com`. Vervang dat door je eigen dev-tenant,
-zodat elk commando kant-en-klaar te plakken is (in PowerShell, in de map van de repo):
+In de gids staat overal de voorbeeldnaam `devtenant.onmicrosoft.com`. Een script zet daar
+de naam van jouw dev-tenant neer, zodat elk commando kant-en-klaar te plakken is.
 
-```powershell
-git grep -l "devtenant.onmicrosoft.com" | ForEach-Object { (Get-Content $_ -Raw) -replace "devtenant\.onmicrosoft\.com", "jouwtenant.onmicrosoft.com" | Set-Content $_ -NoNewline }
-```
+**Waar vind je de naam?** Azure-portal → **Microsoft Entra ID** → **Overzicht** →
+*Primair domein*. Het eindigt op `.onmicrosoft.com`, bijvoorbeeld
+`velzartdev.onmicrosoft.com`.
 
-Vervang `jouwtenant.onmicrosoft.com` in dat commando eerst door je eigen tenant. Vul daarna in
-[`CLAUDE.md`](../CLAUDE.md) de sectie **"Jouw MSP"** in.
+**Waar doe je het?** In de terminal, in de map `SafeCoding` uit stap 1.
+
+1. Eerst kijken wat er zou veranderen (dry run; er verandert nog niets):
+
+   ```powershell
+   node scripts/tenant-instellen.mjs velzartdev.onmicrosoft.com
+   ```
+
+   Je ziet de lijst met bestanden en hoe vaak de naam erin staat.
+2. Klopt het? Dan echt:
+
+   ```powershell
+   node scripts/tenant-instellen.mjs velzartdev.onmicrosoft.com --uitvoeren
+   ```
+
+3. Open `CLAUDE.md` in een editor (bijvoorbeeld VS Code: `code CLAUDE.md`) en vul de
+   sectie **"Jouw MSP"** aan. De dev-tenant staat er al in; vul bij **PSA-MCP** "geen" in of
+   de naam van je koppeling (stap 4). Doe dit zelf: Claude mag `CLAUDE.md` niet wijzigen,
+   dat houden de guardrails tegen.
+4. Opslaan in jullie kopie. Rechtstreeks naar `main` pushen houdt de git-hook van de gids
+   tegen, dus via een branch en een pull request:
+
+   ```powershell
+   git switch -c tenant-instellen
+   git commit -am "Dev-tenant ingevuld"
+   git push -u origin tenant-instellen
+   ```
+
+   Open daarna op GitHub de pull request en merge hem. De controles in GitHub moeten groen
+   zijn.
+
+Vanaf nu clonen je collega's **jullie kopie** (`https://github.com/VelzArt/SafeCoding.git`)
+en volgen ze de README.
 
 ## 4. Optioneel: de koppeling met je PSA
 
@@ -85,15 +142,20 @@ ook in de eigen Claude-instellingen van de collega gezet. Echt afdwingen, zodat 
 ze kan uitzetten, kan met **managed settings** van Claude Code (bijvoorbeeld via Intune,
 `HKLM\SOFTWARE\Policies\ClaudeCode`).
 
-## 6. GitHub
+## GitHub
 
 De workflow [`veiligheid`](../.github/workflows/veiligheid.yml) controleert bij elke pull
 request of de guardrails er staan en slagen, scant op geheimen en draait de tests. De job
 `uitrollen` (alleen voor de route dashboard) doet niets tot je de variabele `UITROLLEN` en
 de Azure-gegevens (OIDC) instelt; zie de commentaarregels in de workflow.
 
-## Controle
+## 6. Controleren
 
-- `node .guardrails/controleer.mjs` zegt "De guardrails staan."
-- `node --test .guardrails/` is groen.
-- Een collega zegt "hallo" in het Code-tabblad van Claude Desktop en krijgt de kennismaking.
+In de terminal, in de map `SafeCoding`:
+
+```powershell
+node .guardrails/controleer.mjs
+```
+
+Dat moet eindigen met "De guardrails staan." Daarna: open de map in Claude Code of het
+Code-tabblad van Claude Desktop en zeg **hallo**. Krijg je de kennismaking, dan staat alles.

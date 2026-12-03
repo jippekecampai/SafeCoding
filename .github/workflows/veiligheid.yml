@@ -36,7 +36,7 @@ jobs:
           done
           exit $ontbreekt
       - name: Tests van de guard hook en de gereedschapscheck
-        run: node --test .guardrails/guard.test.mjs .guardrails/gereedschap.test.mjs .guardrails/installeer.test.mjs
+        run: node --test .guardrails/guard.test.mjs .guardrails/gereedschap.test.mjs .guardrails/installeer.test.mjs scripts/tenant-instellen.test.mjs
 
   geheimen:
     name: Geheimen-scan (gitleaks)
