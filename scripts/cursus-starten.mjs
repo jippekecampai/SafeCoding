@@ -42,11 +42,13 @@ export function plan({ leerling, owner, naam, template, begeleider }) {
   if (!repoNaamOk(naam)) throw new Error("Ongeldige repo-naam. Geef --naam <naam>.");
   if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(template)) throw new Error("Kan jullie gids niet vinden. Draai dit in de map van de gids.");
   const repo = `${owner}/${naam}`;
+  // Start je de cursus voor jezelf, dan heb je al toegang (en kan GitHub je niet uitnodigen).
+  const zelf = [owner, begeleider].some((x) => x && x.toLowerCase() === leerling.toLowerCase());
   return [
     { wat: `Private kopie ${repo} maken van ${template}`, gh: ["repo", "create", repo, "--private", "--template", template, "--description", `SafeCoding-reis van ${leerling}`] },
     { wat: `LEERLING = ${leerling}`, gh: ["variable", "set", "LEERLING", "--body", leerling, "--repo", repo] },
     ...(gebruiker(begeleider) ? [{ wat: `BEGELEIDER = ${begeleider}`, gh: ["variable", "set", "BEGELEIDER", "--body", begeleider, "--repo", repo] }] : []),
-    { wat: `${leerling} toegang geven (schrijven)`, gh: ["api", "--method", "PUT", `repos/${repo}/collaborators/${leerling}`, "-f", "permission=push"] },
+    ...(zelf ? [] : [{ wat: `${leerling} toegang geven (schrijven)`, gh: ["api", "--method", "PUT", `repos/${repo}/collaborators/${leerling}`, "-f", "permission=push"] }]),
     { wat: "Cai starten (het issue met stap 0)", gh: ["workflow", "run", "reis.yml", "--repo", repo], wachtOpWorkflow: true },
   ];
 }

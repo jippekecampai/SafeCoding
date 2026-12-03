@@ -41,3 +41,9 @@ test("startscript: branch maken, wisselen of blijven", () => {
   assert.equal(branchActie("mijn-reis", ["main", "mijn-reis"]), "blijf");
   assert.equal(branchActie("iets-anders", ["main"]), "blijf");
 });
+
+test("cursus voor jezelf: geen uitnodiging (de eigenaar kan geen medewerker worden)", () => {
+  const p = plan({ ...basis, leerling: "Erik-B" });
+  assert.ok(!p.some((s) => s.gh.includes("api")));
+  assert.equal(plan({ ...basis, leerling: "velzart" }).some((s) => s.gh.includes("api")), false);
+});
