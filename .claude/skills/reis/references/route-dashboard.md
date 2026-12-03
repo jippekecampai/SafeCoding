@@ -470,5 +470,5 @@ correlatie-id, sampling.
 2. Wat doe je elke maand?
 3. Wat doe je als je iets verwijdert in Azure, vóór je het commando uitvoert?
 
-**Klaar als:** PR gemerged, controle gedaan, presentatie gegeven.
+**Klaar als:** PR gemerged, controle gedaan, presentatie gegeven. Daarna de **eindtoets** (skill `reis`, "De eindtoets").
 **Skills:** `opleveren`, `governance`, `agent-veiligheid`.

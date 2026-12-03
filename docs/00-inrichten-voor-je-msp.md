@@ -16,7 +16,8 @@ Azure Policy) dwingen de regels af. Alles is Nederlandstalig.
 | 3 | Je tenantnaam invullen met één script | Terminal, in de map van de repo |
 | 4 | (optioneel) De koppeling met je PSA | `CLAUDE.md` |
 | 5 | (aanrader) Afdwingen op alle laptops | Intune of de beheerinstellingen van Claude |
-| 6 | Controleren | Terminal en Claude |
+| 6 | De eindtoets publiceren | Claude (claude.ai of Claude Code) |
+| 7 | Controleren | Terminal en Claude |
 
 Nodig op je laptop: Git, Node.js, gitleaks, de Azure CLI en Claude Code (of Claude Desktop).
 Zie [stap 1 van de README](../README.md#1-installeren-eenmalig).
@@ -149,7 +150,26 @@ request of de guardrails er staan en slagen, scant op geheimen en draait de test
 `uitrollen` (alleen voor de route dashboard) doet niets tot je de variabele `UITROLLEN` en
 de Azure-gegevens (OIDC) instelt; zie de commentaarregels in de workflow.
 
-## 6. Controleren
+## 6. De eindtoets publiceren
+
+Aan het eind van de route doen je collega's een eindtoets: een spel in acht levels, met drie
+open vragen die Claude beoordeelt, in het Nederlands of het Engels (de taal volgt de browser;
+rechtsboven wissel je). De toets onthoudt waar iemand was: stoppen en later verdergaan kan. Jij ziet wie geslaagd is en wat ze antwoordden. Dat
+werkt alleen met **jullie eigen kopie**, in jullie eigen Claude-organisatie.
+
+1. Vraag Claude (in Claude Code, in de map `SafeCoding`, of in claude.ai met het bestand
+   erbij):
+
+   > Publiceer toets/eindtoets.html als artifact, met de capabilities uit
+   > toets/capabilities.json.
+
+2. Open het artifact, kies **Share** en deel het met je organisatie als **Contributor**
+   (dan kunnen collega's hun uitslag opslaan). Alleen jij en de editors zien de knop
+   **Uitslagen**.
+3. Zet de link in `CLAUDE.md`, sectie "Jouw MSP", bij **Eindtoets**, en sla het op zoals in
+   stap 3 (branch en pull request). De gids geeft de link pas aan het eind van de route.
+
+## 7. Controleren
 
 In de terminal, in de map `SafeCoding`:
 

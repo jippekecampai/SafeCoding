@@ -1,0 +1,11 @@
+{
+  "db": {
+    "rules": [
+      { "path": "uitslagen", "read": "admin", "write": "admin" },
+      { "path": "uitslagen/{self}", "read": "interact", "write": "interact" }
+    ]
+  },
+  "user": { "scopes": ["profile"] },
+  "sample": {},
+  "downloads": true
+}

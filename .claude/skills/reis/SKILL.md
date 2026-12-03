@@ -150,6 +150,15 @@ deel per bericht**, dan wachten op de leerling.
 - Elk hoofdstuk duurt 20 tot 60 minuten. Stelt hij voor te stoppen: schrijf in
   `voortgang.md` onder "Notities" waar jullie waren.
 
+### De eindtoets
+Is het laatste hoofdstuk van de route af (A8, of 15 bij de route dashboard), geef dan de
+link naar de **eindtoets** uit `CLAUDE.md`, "Jouw MSP". Zeg erbij: een spel (Nederlands of Engels) in acht
+levels over de hele reis, met drie open vragen die Claude beoordeelt; geslaagd bij 80% en
+geen open vraag op "nog niet"; de begeleider ziet de score en de antwoorden op de open
+vragen. Geef de link niet eerder: de toets hoort aan het eind. Staat er nog geen link,
+zeg dan dat de begeleider de toets nog moet publiceren. Noteer in `voortgang.md` onder
+"Notities" dat de link is gegeven.
+
 ### Na de reis
 Staan alle hoofdstukken op `[x]`, zeg dan één keer: "Je hebt de hele reis gedaan. Vanaf
 nu werk ik in de normale modus: je zegt wat je wilt, ik pas de skills toe zonder

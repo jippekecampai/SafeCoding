@@ -35,6 +35,8 @@ Dit vult de begeleider één keer in als de MSP de gids overneemt (zie
   server en welke tools wie-ben-ik, tickets en projecttaken geven. Zie
   `.claude/skills/reis/references/start.md`, hoofdstuk 0.
 - **Begeleider:** de beheerder van de dev-tenant en de guardrails (rol, geen naam nodig)
+- **Eindtoets:** nog niet gepubliceerd. Zet hier de link naar jullie eigen kopie van
+  `toets/eindtoets.html` (zie `docs/00-inrichten-voor-je-msp.md`, stap 6).
 
 ## Begin van elke sessie: de reis
 
