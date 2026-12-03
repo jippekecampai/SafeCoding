@@ -235,7 +235,8 @@ async function hoofd() {
   if (issue?.state === "closed") return console.log(`Reis is al afgerond (#${issue.number}).`);
   const intro = introTekst(kaarten, vars);
   if (!issue) {
-    issue = await gh(`/repos/${repoNaam}/issues`, { method: "POST", body: { title: TITEL, labels: [LABEL], assignees: [login], body: intro } });
+    // Zonder toewijzing: GitHub weigert het issue als de leerling de uitnodiging nog niet accepteerde.
+    issue = await gh(`/repos/${repoNaam}/issues`, { method: "POST", body: { title: TITEL, labels: [LABEL], body: intro } });
     console.log(`Issue #${issue.number} aangemaakt.`);
   }
   // Het issue hoort bij de leerling: dan krijgt hij elke stap als mail van GitHub.
@@ -266,7 +267,9 @@ async function hoofd() {
   // Kwamen er al kaarten voordat de leerling erbij kwam (de kopie werd gemaakt voordat
   // LEERLING gezet was), dan een welkomstbericht: met Start hier als hij nog moet beginnen,
   // anders met een link naar waar hij is.
-  if (nieuwToegewezen && !merken.has(`welkom=${login}`)) {
+  // Begon de leerling zelf (Start je reis), dan kreeg hij de tekst van het issue al: geen welkom.
+  const zelfBegonnen = login.toLowerCase() === gebruiker(process.env.GITHUB_ACTOR).toLowerCase();
+  if (nieuwToegewezen && !zelfBegonnen && !merken.has(`welkom=${login}`)) {
     const laatste = [...comments].reverse().find((c) => /<!-- reis:kaart=/.test(c.body));
     const start = merken.has("klaar=0") ? "" : vul(kaarten["0"] || "", vars);
     acties.unshift({ doe: "nieuw", body: welkom(kaarten, vars, start ? "" : laatste?.html_url, start) });
