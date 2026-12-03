@@ -169,6 +169,9 @@ export function welkom(kaarten, vars, link, start = "") {
   return `${merk("welkom", vars.login)}\n${tekst}${start ? `\n\n${start}` : ""}${link ? `\n\nJe volgende stap: ${link}` : ""}`;
 }
 
+// Voor wie de tekst van het issue is (de @naam in de eerste kop), in kleine letters.
+export const welkomVoor = (body) => (String(body || "").match(/^# [^\n]*@([A-Za-z0-9-]+)/m)?.[1] || "").toLowerCase();
+
 // De tekst van het issue: welkom en meteen "Start hier" (stap 0), zodat de eerste mail zegt wat
 // je moet doen. Het merkteken zorgt dat stap 0 niet nog eens als reactie komt.
 export function introTekst(kaarten, vars) {
@@ -242,10 +245,14 @@ async function hoofd() {
   const isLeerling = (a) => a.login.toLowerCase() === login.toLowerCase();
   if (!issue.assignees?.some(isLeerling)) {
     const r = await gh(`/repos/${repoNaam}/issues/${issue.number}/assignees`, { method: "POST", body: { assignees: [login] } });
-    if (r.assignees?.some(isLeerling)) {
-      nieuwToegewezen = true;
-      if (issue.body !== intro) await gh(`/repos/${repoNaam}/issues/${issue.number}`, { method: "PATCH", body: { body: intro } });
-    } else console.log(`@${login} heeft (nog) geen toegang; toewijzen lukt na het accepteren van de uitnodiging.`);
+    if (r.assignees?.some(isLeerling)) nieuwToegewezen = true;
+    else console.log(`@${login} heeft (nog) geen toegang; toewijzen lukt na het accepteren van de uitnodiging.`);
+  }
+  // De tekst van het issue hoort bij de leerling, ook als hij de uitnodiging nog niet accepteerde
+  // (de eerste run kan draaien voordat LEERLING gezet is). Bijwerken stuurt geen mail.
+  if (welkomVoor(issue.body) !== login.toLowerCase()) {
+    await gh(`/repos/${repoNaam}/issues/${issue.number}`, { method: "PATCH", body: { body: intro } });
+    issue.body = intro;
   }
   const comments = [];
   for (let p = 1; p < 20; p++) {

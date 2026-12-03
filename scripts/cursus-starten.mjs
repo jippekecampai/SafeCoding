@@ -108,7 +108,8 @@ function hoofd(argv) {
   const repo = stappen[0].gh[2];
   console.log(`\nKlaar. Over een minuut staat het issue "Jouw SafeCoding-reis" in https://github.com/${repo}/issues`);
   console.log(`@${arg.leerling} krijgt daarvan een mail. Hoort hij niet bij de organisatie, dan eerst een uitnodiging;`);
-  console.log("zodra hij die accepteert en voor het eerst pusht, zet Cai het issue op zijn naam.");
+  console.log("zodra hij die accepteert, ziet hij het issue. Wil je dat hij dan meteen een mail krijgt, start Cai opnieuw:");
+  console.log(`  gh workflow run reis.yml --repo ${repo}`);
   return 0;
 }
 
