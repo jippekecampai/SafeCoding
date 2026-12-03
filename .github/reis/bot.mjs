@@ -119,7 +119,7 @@ export function leesKaarten(tekst) {
 const vul = (tekst, vars) => tekst.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? "");
 
 export function eindtoetsLink(claudeMd) {
-  const regel = String(claudeMd).split("\n").find((r) => /\*\*Eindtoets:\*\*/.test(r)) || "";
+  const regel = String(claudeMd).split("\n").find((r) => /\*\*eindtoets(:\*\*|\*\*:)/i.test(r)) || "";
   return regel.match(/https:\/\/claude\.ai\/artifact\/[A-Za-z0-9_-]+/)?.[0] || "";
 }
 
@@ -214,7 +214,7 @@ async function hoofd() {
     repo: repoNaam,
     naam: repoNaam.split("/")[1],
     issues: `${process.env.GITHUB_SERVER_URL || "https://github.com"}/${repoNaam}/issues`,
-    eindtoets: eindtoetsLink(lees("CLAUDE.md")) || "(vraag je begeleider om de link)",
+    eindtoets: eindtoetsLink(lees("CLAUDE.md")) || eindtoetsLink(lees(".claude/skills/reis/SKILL.md")) || "(vraag je begeleider om de link)",
     begeleider: begeleider ? `@${begeleider}` : "je begeleider",
   };
 
