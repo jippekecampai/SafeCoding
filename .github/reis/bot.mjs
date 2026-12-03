@@ -164,9 +164,16 @@ export function plan({ voortgang, merken, kaarten, repo, vars }) {
   return acties;
 }
 
-export function welkom(kaarten, vars, link) {
+export function welkom(kaarten, vars, link, start = "") {
   const tekst = vul(kaarten.welkom || "Hoi @{{login}}, je SafeCoding-reis staat klaar.", vars);
-  return `${merk("welkom", vars.login)}\n${tekst}${link ? `\n\nJe volgende stap: ${link}` : ""}`;
+  return `${merk("welkom", vars.login)}\n${tekst}${start ? `\n\n${start}` : ""}${link ? `\n\nJe volgende stap: ${link}` : ""}`;
+}
+
+// De tekst van het issue: welkom en meteen "Start hier" (stap 0), zodat de eerste mail zegt wat
+// je moet doen. Het merkteken zorgt dat stap 0 niet nog eens als reactie komt.
+export function introTekst(kaarten, vars) {
+  const start = `${merk("kaart", "0")}\n${vul(kaarten["0"] || "", vars)}`;
+  return vul(kaarten.intro || "Welkom @{{login}}!\n\n{{start}}", { ...vars, start }).replace(/\n{3,}/g, "\n\n");
 }
 
 export const VOET = `---
@@ -216,13 +223,14 @@ async function hoofd() {
     issues: `${process.env.GITHUB_SERVER_URL || "https://github.com"}/${repoNaam}/issues`,
     eindtoets: eindtoetsLink(lees("CLAUDE.md")) || eindtoetsLink(lees(".claude/skills/reis/SKILL.md")) || "(vraag je begeleider om de link)",
     begeleider: begeleider ? `@${begeleider}` : "je begeleider",
+    wie: begeleider && begeleider.toLowerCase() !== login.toLowerCase() ? `@${begeleider} heeft de cursus SafeCoding voor je klaargezet.` : "",
   };
 
   await gh(`/repos/${repoNaam}/labels`, { method: "POST", body: { name: LABEL, color: "8EE6B5", description: "Je voortgang in de SafeCoding-gids" } });
   const bestaand = await gh(`/repos/${repoNaam}/issues?labels=${LABEL}&state=all&per_page=10`);
   let issue = bestaand.find((i) => !i.pull_request && i.user?.login === "github-actions[bot]");
   if (issue?.state === "closed") return console.log(`Reis is al afgerond (#${issue.number}).`);
-  const intro = vul(kaarten.intro || `Welkom @{{login}}!`, vars);
+  const intro = introTekst(kaarten, vars);
   if (!issue) {
     issue = await gh(`/repos/${repoNaam}/issues`, { method: "POST", body: { title: TITEL, labels: [LABEL], assignees: [login], body: intro } });
     console.log(`Issue #${issue.number} aangemaakt.`);
@@ -245,13 +253,16 @@ async function hoofd() {
     comments.push(...pagina.filter((c) => c.user?.login === "github-actions[bot]"));
     if (pagina.length < 100) break;
   }
-  const merken = merktekens(comments);
+  // De tekst van het issue zelf bevat stap 0 (Start hier): die telt als kaart 0.
+  const merken = merktekens([{ id: null, body: issue.body || "" }, ...comments]);
   const acties = plan({ voortgang, merken, kaarten, repo: { lees, bestanden }, vars });
   // Kwamen er al kaarten voordat de leerling erbij kwam (de kopie werd gemaakt voordat
-  // LEERLING gezet was), dan een welkomstbericht met een link naar waar hij is.
-  if (nieuwToegewezen && merken.size > 0 && !merken.has(`welkom=${login}`)) {
+  // LEERLING gezet was), dan een welkomstbericht: met Start hier als hij nog moet beginnen,
+  // anders met een link naar waar hij is.
+  if (nieuwToegewezen && !merken.has(`welkom=${login}`)) {
     const laatste = [...comments].reverse().find((c) => /<!-- reis:kaart=/.test(c.body));
-    acties.unshift({ doe: "nieuw", body: welkom(kaarten, vars, laatste?.html_url) });
+    const start = merken.has("klaar=0") ? "" : vul(kaarten["0"] || "", vars);
+    acties.unshift({ doe: "nieuw", body: welkom(kaarten, vars, start ? "" : laatste?.html_url, start) });
   }
   for (const a of acties) {
     if (a.doe === "nieuw") await gh(`/repos/${repoNaam}/issues/${issue.number}/comments`, { method: "POST", body: { body: a.body } });

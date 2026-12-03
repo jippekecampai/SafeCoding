@@ -3,93 +3,57 @@ De kaarten die Cai (de reisbot, .github/reis/bot.mjs) in het issue "Jouw SafeCod
 Per hoofdstuk een blok dat begint met een regel "kaart: <id>" in een HTML-commentaar; de id's
 komen uit de lijst in voortgang.md. Daarnaast: intro (de tekst van het issue), voet (onder
 elke kaart), welkom (als de leerling later aan het issue wordt toegevoegd) en einde.
-{{login}}, {{repo}}, {{naam}}, {{issues}}, {{eindtoets}} en {{begeleider}} vult Cai zelf in.
+{{login}}, {{repo}}, {{naam}}, {{issues}}, {{eindtoets}}, {{begeleider}}, {{wie}} en {{start}} (kaart 0,
+in de intro) vult Cai zelf in.
 Houd ze kort: de echte uitleg geeft Claude (skill reis). Dit bestand hoort bij de guardrails.
 -->
 
 <!-- kaart: intro -->
-# Jouw SafeCoding-reis
+# Welkom bij SafeCoding, @{{login}}
 
-Hoi @{{login}}! Ik ben **Cai**, je reisbot. Welkom bij SafeCoding: veilig bouwen met AI.
+{{wie}} Claude leert je stap voor stap
+veilig bouwen met AI in Azure. Jij doet het werk, Claude legt uit en kijkt mee. Na elk
+hoofdstuk krijg je een mail met je volgende stap.
 
-Je leert werken met Claude als programmeermaat, in een eigen resourcegroep in Azure, en je
-leert waarom elke guardrail er staat. Aan het eind maak je één klus uit je eigen werk
-sneller, met een script dat je zelf snapt.
-
-**Zo werkt het**
-
-| Wie | Wat |
-|---|---|
-| Jij | Doet het werk zelf, op je eigen laptop |
-| Claude | Legt uit, kijkt mee, stelt de checkvragen en zet het vinkje in `voortgang.md` |
-| Ik (Cai) | Kijk mee vanaf GitHub: bij elke push controleer ik je stap en zet ik de volgende hieronder |
-| Je begeleider | Volgt dit issue en ziet waar je bent |
-
-Je werkt in je eigen kopie van de gids, deze repo: **{{repo}}**. Geen codespace nodig:
-alles draait op je laptop.
-
-Neem er de tijd voor. Je kunt altijd stoppen en later verdergaan: je voortgang staat in
-`voortgang.md` en hier. Na elke stap krijg je van GitHub een mail met wat ik zag en wat de
-volgende stap is.
+{{start}}
 
 <!-- kaart: welkom -->
-Hoi @{{login}}! {{begeleider}} heeft je SafeCoding-reis klaargezet. Ik ben **Cai**, je
-reisbot. Bovenaan dit issue staat hoe het werkt; na elke stap krijg je een mail van mij.
+Hoi @{{login}}! {{begeleider}} heeft de cursus SafeCoding voor je klaargezet. Na elk
+hoofdstuk krijg je een mail met je volgende stap.
 
 <!-- kaart: voet -->
 ---
-> **Zo werk je deze stap af:** open je repo in Claude en zeg **hallo** (de eerste keer)
-> of **verder met de reis**.
-> Claude legt uit, jij doet het, en Claude stelt de checkvragen. Is het hoofdstuk af, dan
-> zet Claude het vinkje in `voortgang.md`. Commit en push dat op je branch: ik controleer
-> het en zet hier de volgende stap neer.
+**Verder:** open Claude Desktop (tabblad **Code**, je map {{naam}}) en typ **verder met de
+reis**. Is een hoofdstuk af, dan slaat Claude je voortgang samen met jou op, en krijg je de
+volgende stap in je mail.
 
 <!-- kaart: 0 -->
-## Stap 0: Installeren en kennismaken
+## Start hier
 
-Eerst zet je alles klaar op je laptop. Daarna maakt Claude kennis: wie je bent, wat je al
-kunt en met welk gereedschap je werkt. Dat komt in `voortgang.md`, het geheugen van de gids.
+Ongeveer tien minuten. Je hebt alleen een Windows-laptop nodig.
 
-### Wat je doet
-
-1. **Installeren**, eenmalig. Open een terminal (<kbd>⊞ Win</kbd>, typ `Terminal`, <kbd>Enter</kbd>):
-
-   ```powershell
-   winget install Anthropic.Claude Git.Git OpenJS.NodeJS.LTS Gitleaks.Gitleaks Microsoft.AzureCLI
-   ```
-
-   Sluit de terminal en open een nieuwe.
-2. **Je kopie ophalen en klaarzetten.** Plak deze regel in de nieuwe terminal:
-
-   ```powershell
-   git clone https://github.com/{{repo}}.git; cd {{naam}}; node scripts/starten.mjs
-   ```
-
-   Het startscript zegt bij elke stap wat het doet: de git-hooks aanzetten, de guardrails
-   in je Claude-instellingen zetten, een branch `mijn-reis` maken en controleren of alles
-   staat.
-3. Open de map `{{naam}}` in Claude Desktop (tabblad **Code**, lokale sessie) of in Claude
-   Code, en zeg **hallo**. Vanaf hier gaat alles via Claude.
-
-### Klaar als
-
-Je profiel en je route staan in `voortgang.md` en hoofdstuk 0 is afgevinkt. Push het:
+**1. Installeren.** Open een terminal: druk op de Windows-toets, typ `Terminal` en druk op
+Enter. Plak deze regel (Ctrl+V) en druk op Enter:
 
 ```powershell
-git add voortgang.md
-git commit -m "Hoofdstuk 0"
-git push -u origin mijn-reis
+winget install Anthropic.Claude Git.Git OpenJS.NodeJS.LTS Gitleaks.Gitleaks Microsoft.AzureCLI
 ```
 
-<details>
-<summary>Hulp nodig?</summary><br/>
+**2. Je cursus ophalen.** Sluit de terminal, open een nieuwe en plak deze regel. Opent er een
+venster om in te loggen bij GitHub, log dan in.
 
-- `git` of `node` onbekend? Sluit de terminal en open een nieuwe na het installeren.
-- Claude reageert niet met een kennismaking? Controleer dat je de map van **je kopie** opende,
-  niet een andere map.
-- Geen reactie van mij na je push? Kijk bij **Actions** of de workflow **reis** draaide.
+```powershell
+git clone https://github.com/{{repo}}.git; cd {{naam}}; node scripts/starten.mjs
+```
 
-</details>
+Je ziet wat er gebeurt; aan het eind staat "Klaar". Je cursus staat nu in de map
+**{{naam}}** in je gebruikersmap.
+
+**3. Beginnen.** Open **Claude Desktop**, log in met je werkaccount, kies het tabblad
+**Code** en open de map **{{naam}}**. Typ **hallo**. Vanaf hier neemt Claude je mee.
+
+**Lukt iets niet?** Wordt "git" of "node" niet herkend, sluit dan de terminal en open een
+nieuwe. Iets anders: open Claude en vertel wat je ziet, of vraag {{begeleider}}.
 
 <!-- kaart: 1 -->
 ## Stap 1: Werken met een AI-programmeermaat
